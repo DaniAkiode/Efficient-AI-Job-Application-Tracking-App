@@ -1,0 +1,26 @@
+:root {
+  color-scheme: light;
+
+  --colour-background: #f7f8f6;
+  --colour-surface: #ffffff;
+  --colour-text: #17231d;
+  --colour-text-muted: #526058;
+  --colour-border: #dce2dd;
+  --colour-brand: #14694a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100svh;
+  color: var(--colour-text);
+  background: var(--colour-background);
+  font-family: var(--font-geist), system-ui, sans-serif;
+  line-height: 1.5;
+}
