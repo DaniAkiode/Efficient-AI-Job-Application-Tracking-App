@@ -6,7 +6,7 @@ Use made-up candidates only until Stage 9 is finished.
 
 | Stage | What you'll have at the end | Status |
 |---|---|---|
-| 1. Set up | An empty app live on the web | In progress |
+| 1. Set up | An empty app live on the web | Done |
 | 2. Accounts | Employers can sign up and log in | Not started |
 | 3. Vacancies | Employers can publish jobs | Not started |
 | 4. Applications | Candidates can apply with a CV | Not started |
@@ -24,7 +24,7 @@ Use made-up candidates only until Stage 9 is finished.
 
 - [x] Create the Next.js app
 - [x] Add a simple HireFlow home page and basic styling
-- [ ] Connect GitHub to Vercel, so every push to `main` goes live
+- [x] Connect GitHub to Vercel, so every push to `main` goes live
 
 **Done when:** the home page opens at a public web address.
 
