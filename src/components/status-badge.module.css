@@ -1,0 +1,22 @@
+.badge {
+  padding: 0.125rem 0.625rem;
+  border-radius: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.draft {
+  color: #6b4e00;
+  background: #fdf0c8;
+}
+
+.published {
+  color: #0d5038;
+  background: #d8f0e4;
+}
+
+.closed {
+  color: #47524c;
+  background: #e6eae7;
+}

@@ -1,0 +1,42 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.primary,
+.secondary {
+  display: inline-block;
+  padding: 0.625rem 1.125rem;
+  border: 1px solid var(--colour-brand);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary {
+  color: var(--colour-surface);
+  background: var(--colour-brand);
+}
+
+.primary:hover {
+  background: var(--colour-brand-dark);
+}
+
+.secondary {
+  color: var(--colour-text);
+  background: var(--colour-surface);
+  border-color: var(--colour-border-strong);
+}
+
+.secondary:hover {
+  background: var(--colour-background);
+}
+
+.primary:disabled,
+.secondary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

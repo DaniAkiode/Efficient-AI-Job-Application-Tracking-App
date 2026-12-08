@@ -1,0 +1,12 @@
+.message {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.message a {
+  color: var(--colour-brand);
+}

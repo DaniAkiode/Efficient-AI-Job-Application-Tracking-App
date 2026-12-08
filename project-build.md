@@ -12,7 +12,7 @@ Use made-up candidates only until Stage 9 is finished.
 | Stage | What you'll have at the end | Status |
 |---|---|---|
 | 1. Set up | An empty app live on the web | Done |
-| 2. Vacancies | Employers can publish jobs | Not started |
+| 2. Vacancies | Employers can publish jobs | Done |
 | 3. Applications | Candidates can apply with a CV | Not started |
 | 4. Candidates | Employers can add, view and delete candidates | Not started |
 | 5. Pipeline | Employers can move candidates through hiring stages | Not started |
@@ -37,11 +37,11 @@ Use made-up candidates only until Stage 9 is finished.
 
 **You'll need:** a free Supabase account, with the project in the London region.
 
-- [ ] Connect the app on your computer to Supabase
-- [ ] Create the company and vacancy tables, readable only by the app's server, and add one test company
-- [ ] Build the vacancy list and the create and edit forms
-- [ ] Add publish and close buttons
-- [ ] Give each published vacancy a public page with a unique URL
+- [x] Connect the app on your computer to Supabase
+- [x] Create the company and vacancy tables, readable only by the app's server, and add one test company
+- [x] Build the vacancy list and the create and edit forms
+- [x] Add publish and close buttons
+- [x] Give each published vacancy a public page with a unique URL
 
 **Done when:** you can create, edit, publish and close a vacancy, and the public page opens for a published job but not for a draft.
 

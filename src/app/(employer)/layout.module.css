@@ -1,0 +1,36 @@
+.header {
+  background: var(--colour-surface);
+  border-bottom: 1px solid var(--colour-border);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+}
+
+.bar a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bar a:hover {
+  text-decoration: underline;
+}
+
+.bar .logo {
+  color: var(--colour-brand);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.main {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}

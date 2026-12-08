@@ -6,7 +6,10 @@
   --colour-text: #17231d;
   --colour-text-muted: #526058;
   --colour-border: #dce2dd;
+  --colour-border-strong: #87938c;
   --colour-brand: #14694a;
+  --colour-brand-dark: #0e4f37;
+  --colour-error: #b3261e;
 }
 
 *,
