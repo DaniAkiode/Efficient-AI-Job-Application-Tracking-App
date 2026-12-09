@@ -20,4 +20,4 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000/vacancies.
+Then open http://localhost:3000/dashboard. If another app is already using port 3000, run `npm run dev -- --port 3002` and use http://localhost:3002/dashboard instead.

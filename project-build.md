@@ -16,7 +16,7 @@ Use made-up candidates only until Stage 9 is finished.
 | 3. Applications | Candidates can apply with a CV | Done |
 | 4. Candidates | Employers can add, view and delete candidates | Done |
 | 5. Pipeline | Employers can move candidates through hiring stages | Done |
-| 6. Dashboard | Employers see all their hiring at a glance | Not started |
+| 6. Dashboard | Employers see all their hiring at a glance | Done |
 | 7. Emails | Candidates are told about their progress | Not started |
 | 8. Accounts | Employers can sign up and log in, and the features go live | Not started |
 | 9. Launch | A tested app, ready to show people | Not started |
@@ -74,9 +74,9 @@ Use made-up candidates only until Stage 9 is finished.
 
 ## Stage 6: Dashboard
 
-- [ ] Show open vacancies, applicants per stage and recent applications
-- [ ] Make it the first of the employer pages
-- [ ] Add a helpful starting point for new employers with no vacancies yet
+- [x] Show open vacancies, applicants per stage and recent applications
+- [x] Make it the first of the employer pages
+- [x] Add a helpful starting point for new employers with no vacancies yet
 
 **Done when:** the numbers match the test data, and a new employer can tell what to do first.
 

@@ -1,0 +1,134 @@
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.figures {
+  text-align: right;
+}
+
+/* Getting started */
+
+.steps {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding: 0.75rem 1rem 0.75rem 3.25rem;
+  border: 1px solid var(--colour-border);
+  border-radius: 0.5rem;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0.75rem;
+  left: 1rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--colour-text-muted);
+  border: 1px solid var(--colour-border-strong);
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.steps li[aria-current] {
+  border-color: var(--colour-brand);
+}
+
+.steps li[aria-current]::before {
+  color: var(--colour-surface);
+  background: var(--colour-brand);
+  border-color: var(--colour-brand);
+}
+
+.steps .done::before {
+  content: "✓";
+  color: var(--colour-brand);
+  border-color: var(--colour-brand);
+}
+
+.steps h3 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.done h3 {
+  color: var(--colour-text-muted);
+}
+
+.state {
+  color: var(--colour-text-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* Candidates at each stage */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+
+.tiles li {
+  display: grid;
+  padding: 0.75rem 1rem;
+  background: var(--colour-background);
+  border-top: 4px solid var(--stage-colour);
+  border-radius: 0.5rem;
+}
+
+.number {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  color: var(--colour-text-muted);
+  font-size: 0.9rem;
+}
+
+.applied {
+  --stage-colour: var(--colour-stage-applied);
+}
+
+.screening {
+  --stage-colour: var(--colour-stage-screening);
+}
+
+.interview {
+  --stage-colour: var(--colour-stage-interview);
+}
+
+.offer {
+  --stage-colour: var(--colour-stage-offer);
+}
+
+.hired {
+  --stage-colour: var(--colour-stage-hired);
+}
+
+.rejected {
+  --stage-colour: var(--colour-stage-rejected);
+}

@@ -12,6 +12,14 @@
   --colour-error: #b3261e;
 
   --page-width: 56rem;
+
+  /* One colour for each pipeline stage, used for marks beside the text. */
+  --colour-stage-applied: #3a78b0;
+  --colour-stage-screening: #7d57b8;
+  --colour-stage-interview: #c79a1e;
+  --colour-stage-offer: #d0742a;
+  --colour-stage-hired: var(--colour-brand);
+  --colour-stage-rejected: var(--colour-border-strong);
 }
 
 /* Pages such as the pipeline board use more of a wide screen. */

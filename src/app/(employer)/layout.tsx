@@ -14,6 +14,7 @@ export default function EmployerLayout({
     <>
       <SiteHeader>
         <nav aria-label="Main" className={styles.nav}>
+          <Link href="/dashboard">Dashboard</Link>
           <Link href="/vacancies">Vacancies</Link>
           <Link href="/candidates">Candidates</Link>
         </nav>

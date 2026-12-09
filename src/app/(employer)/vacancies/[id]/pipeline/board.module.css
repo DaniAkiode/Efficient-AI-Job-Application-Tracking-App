@@ -71,27 +71,27 @@
 }
 
 .applied {
-  --stage-colour: #3a78b0;
+  --stage-colour: var(--colour-stage-applied);
 }
 
 .screening {
-  --stage-colour: #7d57b8;
+  --stage-colour: var(--colour-stage-screening);
 }
 
 .interview {
-  --stage-colour: #c79a1e;
+  --stage-colour: var(--colour-stage-interview);
 }
 
 .offer {
-  --stage-colour: #d0742a;
+  --stage-colour: var(--colour-stage-offer);
 }
 
 .hired {
-  --stage-colour: var(--colour-brand);
+  --stage-colour: var(--colour-stage-hired);
 }
 
 .rejected {
-  --stage-colour: var(--colour-border-strong);
+  --stage-colour: var(--colour-stage-rejected);
 }
 
 .card {
