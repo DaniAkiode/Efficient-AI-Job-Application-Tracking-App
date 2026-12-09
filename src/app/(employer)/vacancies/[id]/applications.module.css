@@ -43,6 +43,13 @@
   font-weight: 600;
 }
 
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
 .list h3 a {
   color: inherit;
 }

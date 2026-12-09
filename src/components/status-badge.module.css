@@ -20,3 +20,35 @@
   color: #47524c;
   background: #e6eae7;
 }
+
+/* Pipeline stages */
+
+.applied {
+  color: #1d4a73;
+  background: #dceaf7;
+}
+
+.screening {
+  color: #533484;
+  background: #ece3f7;
+}
+
+.interview {
+  color: #6b4e00;
+  background: #fdf0c8;
+}
+
+.offer {
+  color: #7a3a0a;
+  background: #fbe3cf;
+}
+
+.hired {
+  color: #0d5038;
+  background: #d8f0e4;
+}
+
+.rejected {
+  color: #47524c;
+  background: #e6eae7;
+}

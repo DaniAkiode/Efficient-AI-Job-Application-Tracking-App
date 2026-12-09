@@ -1,4 +1,5 @@
 import { readText } from "./form";
+import type { Stage } from "./pipeline";
 
 /** Vercel accepts up to 4.5 MB at a time, so this leaves room for the other fields. */
 const maxCvBytes = 4 * 1024 * 1024;
@@ -28,6 +29,8 @@ export type Application = {
   cv_name: string;
   cv_type: CvType;
   source: Source;
+  stage: Stage;
+  stage_changed_at: string;
   created_at: string;
 };
 

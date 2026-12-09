@@ -4,6 +4,7 @@ import type { CvType, Source } from "./application";
 import { getCvPath } from "./application-data";
 import { getCurrentCompanyId } from "./company";
 import { isId } from "./id";
+import type { Stage, StageChange } from "./pipeline";
 import { getDatabase } from "./supabase";
 
 /** One row in the list of candidates. */
@@ -27,8 +28,11 @@ export type Candidate = {
     cv_name: string;
     cv_type: CvType;
     source: Source;
+    stage: Stage;
     created_at: string;
     vacancy: { id: string; title: string };
+    /** Oldest first. */
+    stage_changes: StageChange[];
   }[];
 };
 
@@ -69,7 +73,7 @@ export const getCandidate = cache(
     const { data } = await database
       .from("applicants")
       .select(
-        "id, email, applications (id, name, phone, cv_name, cv_type, source, created_at, vacancy:vacancies (id, title))",
+        "id, email, applications (id, name, phone, cv_name, cv_type, source, stage, created_at, vacancy:vacancies (id, title), stage_changes (from_stage, to_stage, created_at))",
       )
       .eq("id", id)
       .eq("company_id", await getCurrentCompanyId())
@@ -88,6 +92,11 @@ export const getCandidate = cache(
 
     // Each application keeps the details as they were typed. Show the latest.
     const { applications } = data;
+    for (const application of applications) {
+      application.stage_changes.sort((a, b) =>
+        a.created_at.localeCompare(b.created_at),
+      );
+    }
     return {
       ...data,
       name: applications[0]?.name ?? data.email,

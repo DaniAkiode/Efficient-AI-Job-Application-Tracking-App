@@ -145,7 +145,7 @@ export async function listApplications(
   const { data } = await database
     .from("applications")
     .select(
-      "id, applicant_id, name, phone, cv_name, cv_type, source, created_at, applicants!inner (email)",
+      "id, applicant_id, name, phone, cv_name, cv_type, source, stage, stage_changed_at, created_at, applicants!inner (email)",
     )
     .eq("vacancy_id", vacancyId)
     .eq("applicants.company_id", await getCurrentCompanyId())

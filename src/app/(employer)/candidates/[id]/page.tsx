@@ -4,9 +4,11 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import button from "@/components/button.module.css";
 import { CvLink } from "@/components/cv-link";
+import { StageBadge } from "@/components/stage-badge";
 import { sources } from "@/lib/application";
 import { getCandidate } from "@/lib/candidate-data";
-import { formatDate } from "@/lib/vacancy";
+import { stages } from "@/lib/pipeline";
+import { formatDate, formatDateTime } from "@/lib/vacancy";
 import styles from "../../pages.module.css";
 
 type Props = PageProps<"/candidates/[id]">;
@@ -60,19 +62,31 @@ async function Profile({ params }: Pick<Props, "params">) {
           {applications.map((application) => (
             <li key={application.id}>
               <div>
-                <h3>
-                  <Link
-                    href={`/vacancies/${application.vacancy.id}`}
-                    className={styles.link}
-                  >
-                    {application.vacancy.title}
-                  </Link>
-                </h3>
-                <p className={styles.muted}>
-                  {sources[application.source]}{" "}
-                  {formatDate(application.created_at)}
-                  {application.name !== name && ` as ${application.name}`}
-                </p>
+                <div className={styles.title}>
+                  <h3>
+                    <Link
+                      href={`/vacancies/${application.vacancy.id}`}
+                      className={styles.link}
+                    >
+                      {application.vacancy.title}
+                    </Link>
+                  </h3>
+                  <StageBadge stage={application.stage} />
+                </div>
+                <ol className={styles.moves}>
+                  <li>
+                    {sources[application.source]}{" "}
+                    {formatDate(application.created_at)}
+                    {application.name !== name && ` as ${application.name}`}
+                  </li>
+                  {application.stage_changes.map((change) => (
+                    <li key={change.created_at}>
+                      Moved from {stages[change.from_stage]} to{" "}
+                      {stages[change.to_stage]} on{" "}
+                      {formatDateTime(change.created_at)}
+                    </li>
+                  ))}
+                </ol>
               </div>
               <CvLink
                 applicationId={application.id}

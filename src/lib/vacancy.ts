@@ -82,3 +82,14 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 export function formatDate(date: string) {
   return dateFormat.format(new Date(date));
 }
+
+const dateTimeFormat = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "long",
+  timeStyle: "short",
+  timeZone: "Europe/London",
+});
+
+/** Such as "9 December 2026 at 14:05". */
+export function formatDateTime(date: string) {
+  return dateTimeFormat.format(new Date(date));
+}

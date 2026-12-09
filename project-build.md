@@ -15,7 +15,7 @@ Use made-up candidates only until Stage 9 is finished.
 | 2. Vacancies | Employers can publish jobs | Done |
 | 3. Applications | Candidates can apply with a CV | Done |
 | 4. Candidates | Employers can add, view and delete candidates | Done |
-| 5. Pipeline | Employers can move candidates through hiring stages | Not started |
+| 5. Pipeline | Employers can move candidates through hiring stages | Done |
 | 6. Emails | Candidates are told about their progress | Not started |
 | 7. Dashboard | Employers see all their hiring at a glance | Not started |
 | 8. Accounts | Employers can sign up and log in, and the features go live | Not started |
@@ -66,9 +66,9 @@ Use made-up candidates only until Stage 9 is finished.
 
 ## Stage 5: Pipeline
 
-- [ ] Build a board with six columns: Applied, Screening, Interview, Offer, Hired and Rejected
-- [ ] Let employers drag candidates between columns, with a menu as an alternative for phones and keyboards
-- [ ] Record each move in the candidate's history
+- [x] Build a board with six columns: Applied, Screening, Interview, Offer, Hired and Rejected
+- [x] Let employers drag candidates between columns, with a menu as an alternative for phones and keyboards
+- [x] Record each move in the candidate's history
 
 **Done when:** you can move a candidate through the pipeline, and they're still in the right column after a refresh.
 

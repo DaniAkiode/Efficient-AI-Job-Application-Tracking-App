@@ -10,6 +10,13 @@
   --colour-brand: #14694a;
   --colour-brand-dark: #0e4f37;
   --colour-error: #b3261e;
+
+  --page-width: 56rem;
+}
+
+/* Pages such as the pipeline board use more of a wide screen. */
+:root:has([data-wide-page]) {
+  --page-width: 80rem;
 }
 
 *,

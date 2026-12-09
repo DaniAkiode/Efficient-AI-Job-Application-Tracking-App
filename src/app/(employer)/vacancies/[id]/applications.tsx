@@ -1,6 +1,7 @@
 import Link from "next/link";
 import button from "@/components/button.module.css";
 import { CvLink } from "@/components/cv-link";
+import { StageBadge } from "@/components/stage-badge";
 import { sources } from "@/lib/application";
 import { listApplications } from "@/lib/application-data";
 import { formatDate } from "@/lib/vacancy";
@@ -15,12 +16,20 @@ export async function Applications({ vacancyId }: { vacancyId: string }) {
         <h2 className={styles.heading}>
           Applications ({applications.length})
         </h2>
-        <Link
-          href={`/vacancies/${vacancyId}/add-candidate`}
-          className={button.secondary}
-        >
-          Add candidate
-        </Link>
+        <div className={button.group}>
+          <Link
+            href={`/vacancies/${vacancyId}/pipeline`}
+            className={button.primary}
+          >
+            Open pipeline
+          </Link>
+          <Link
+            href={`/vacancies/${vacancyId}/add-candidate`}
+            className={button.secondary}
+          >
+            Add candidate
+          </Link>
+        </div>
       </div>
       {applications.length === 0 ? (
         <p className={styles.muted}>Nobody has applied yet.</p>
@@ -29,11 +38,14 @@ export async function Applications({ vacancyId }: { vacancyId: string }) {
           {applications.map((application) => (
             <li key={application.id}>
               <div>
-                <h3>
-                  <Link href={`/candidates/${application.applicant_id}`}>
-                    {application.name}
-                  </Link>
-                </h3>
+                <div className={styles.name}>
+                  <h3>
+                    <Link href={`/candidates/${application.applicant_id}`}>
+                      {application.name}
+                    </Link>
+                  </h3>
+                  <StageBadge stage={application.stage} />
+                </div>
                 <p className={styles.contact}>
                   <a href={`mailto:${application.email}`}>
                     {application.email}

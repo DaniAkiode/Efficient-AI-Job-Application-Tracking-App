@@ -97,7 +97,7 @@
   list-style: none;
 }
 
-.history li {
+.history > li {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -108,12 +108,32 @@
   overflow-wrap: anywhere;
 }
 
-.history li:first-child {
+.history > li:first-child {
   margin-top: 0.75rem;
 }
 
-.history li:last-child {
+.history > li:last-child {
   padding-bottom: 0;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+/* How an application arrived, then each move through the pipeline. */
+.moves {
+  margin-top: 0.25rem;
+  color: var(--colour-text-muted);
+  list-style: none;
+}
+
+.moves li + li {
+  margin-top: 0.125rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--colour-border);
 }
 
 .history h3 {

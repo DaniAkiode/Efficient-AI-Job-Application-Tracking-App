@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   gap: 2rem;
-  max-width: 56rem;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 1rem 1.5rem;
 }
