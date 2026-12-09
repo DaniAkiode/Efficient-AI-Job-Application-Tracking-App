@@ -16,8 +16,8 @@ Use made-up candidates only until Stage 9 is finished.
 | 3. Applications | Candidates can apply with a CV | Done |
 | 4. Candidates | Employers can add, view and delete candidates | Done |
 | 5. Pipeline | Employers can move candidates through hiring stages | Done |
-| 6. Emails | Candidates are told about their progress | Not started |
-| 7. Dashboard | Employers see all their hiring at a glance | Not started |
+| 6. Dashboard | Employers see all their hiring at a glance | Not started |
+| 7. Emails | Candidates are told about their progress | Not started |
 | 8. Accounts | Employers can sign up and log in, and the features go live | Not started |
 | 9. Launch | A tested app, ready to show people | Not started |
 
@@ -72,7 +72,15 @@ Use made-up candidates only until Stage 9 is finished.
 
 **Done when:** you can move a candidate through the pipeline, and they're still in the right column after a refresh.
 
-## Stage 6: Emails
+## Stage 6: Dashboard
+
+- [ ] Show open vacancies, applicants per stage and recent applications
+- [ ] Make it the first of the employer pages
+- [ ] Add a helpful starting point for new employers with no vacancies yet
+
+**Done when:** the numbers match the test data, and a new employer can tell what to do first.
+
+## Stage 7: Emails
 
 **You'll need:** a Resend account and a domain name you own. Domains usually cost money each year, and Resend needs one to email real candidates.
 
@@ -81,14 +89,6 @@ Use made-up candidates only until Stage 9 is finished.
 - [ ] Send updates when a candidate changes stage, asking the employer to confirm before any rejection email
 
 **Done when:** each email reaches a test inbox, and cancelling a rejection sends nothing and leaves the candidate where they were.
-
-## Stage 7: Dashboard
-
-- [ ] Show open vacancies, applicants per stage and recent applications
-- [ ] Make it the first of the employer pages
-- [ ] Add a helpful starting point for new employers with no vacancies yet
-
-**Done when:** the numbers match the test data, and a new employer can tell what to do first.
 
 ## Stage 8: Accounts
 
