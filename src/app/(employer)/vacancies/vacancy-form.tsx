@@ -2,27 +2,22 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { startTransition, useActionState, useId } from "react";
+import { startTransition, useActionState } from "react";
 import button from "@/components/button.module.css";
+import { Field } from "@/components/field";
+import form from "@/components/form.module.css";
 import {
   jobTypes,
   maxLengths,
   type VacancyDetails,
   type VacancyErrors,
 } from "@/lib/vacancy";
-import styles from "./vacancy-form.module.css";
 
 type Props = {
   action: (previous: VacancyErrors, form: FormData) => Promise<VacancyErrors>;
   vacancy?: VacancyDetails;
   submitLabel: string;
   cancelHref: string;
-};
-
-const hints: Partial<Record<keyof VacancyDetails, string>> = {
-  salary: "Optional. For example, £28,000 a year or £13.50 an hour.",
-  description:
-    "What the job involves, what you're looking for and what you offer.",
 };
 
 export function VacancyForm(props: Props) {
@@ -34,103 +29,100 @@ export function VacancyForm(props: Props) {
 
 function Form({ action, vacancy, submitLabel, cancelHref }: Props) {
   const [errors, formAction, pending] = useActionState(action, {});
-  const formId = useId();
-
-  function label(name: keyof VacancyDetails, text: string) {
-    const id = `${formId}-${name}`;
-    return (
-      <>
-        <label htmlFor={id}>{text}</label>
-        {hints[name] && (
-          <p id={`${id}-hint`} className={styles.hint}>
-            {hints[name]}
-          </p>
-        )}
-        {errors[name] && (
-          <p id={`${id}-error`} className={styles.error}>
-            {errors[name]}
-          </p>
-        )}
-      </>
-    );
-  }
-
-  function field(name: keyof VacancyDetails) {
-    const id = `${formId}-${name}`;
-    const descriptions = [
-      hints[name] && `${id}-hint`,
-      errors[name] && `${id}-error`,
-    ].filter(Boolean);
-
-    return {
-      id,
-      name,
-      defaultValue: vacancy?.[name] ?? "",
-      "aria-invalid": errors[name] ? true : undefined,
-      "aria-describedby": descriptions.join(" ") || undefined,
-    };
-  }
 
   return (
     <form
-      className={styles.form}
+      className={form.form}
       action={formAction}
       onSubmit={(event) => {
         // Submitting this way keeps what was typed if there are mistakes to fix.
         event.preventDefault();
-        const form = new FormData(event.currentTarget);
-        startTransition(() => formAction(form));
+        const data = new FormData(event.currentTarget);
+        startTransition(() => formAction(data));
       }}
     >
       {Object.keys(errors).length > 0 && (
-        <p role="alert" className={styles.summary}>
+        <p role="alert" className={form.summary}>
           Your vacancy hasn&apos;t been saved yet. Check the fields marked
           below.
         </p>
       )}
 
-      <div className={styles.field}>
-        {label("title", "Job title")}
-        <input {...field("title")} required maxLength={maxLengths.title} />
-      </div>
+      <Field label="Job title" error={errors.title}>
+        {(field) => (
+          <input
+            {...field}
+            name="title"
+            defaultValue={vacancy?.title}
+            required
+            maxLength={maxLengths.title}
+          />
+        )}
+      </Field>
 
-      <div className={styles.field}>
-        {label("location", "Location")}
-        <input
-          {...field("location")}
-          required
-          maxLength={maxLengths.location}
-        />
-      </div>
+      <Field label="Location" error={errors.location}>
+        {(field) => (
+          <input
+            {...field}
+            name="location"
+            defaultValue={vacancy?.location}
+            required
+            maxLength={maxLengths.location}
+          />
+        )}
+      </Field>
 
-      <div className={styles.field}>
-        {label("job_type", "Job type")}
-        <select {...field("job_type")} required>
-          <option value="" disabled>
-            Choose a job type
-          </option>
-          {Object.entries(jobTypes).map(([value, text]) => (
-            <option key={value} value={value}>
-              {text}
+      <Field label="Job type" error={errors.job_type}>
+        {(field) => (
+          <select
+            {...field}
+            name="job_type"
+            defaultValue={vacancy?.job_type ?? ""}
+            required
+          >
+            <option value="" disabled>
+              Choose a job type
             </option>
-          ))}
-        </select>
-      </div>
+            {Object.entries(jobTypes).map(([value, text]) => (
+              <option key={value} value={value}>
+                {text}
+              </option>
+            ))}
+          </select>
+        )}
+      </Field>
 
-      <div className={styles.field}>
-        {label("salary", "Salary")}
-        <input {...field("salary")} maxLength={maxLengths.salary} />
-      </div>
+      <Field
+        label="Salary"
+        hint="Optional. For example, £28,000 a year or £13.50 an hour."
+        error={errors.salary}
+      >
+        {(field) => (
+          <input
+            {...field}
+            name="salary"
+            defaultValue={vacancy?.salary ?? ""}
+            maxLength={maxLengths.salary}
+          />
+        )}
+      </Field>
 
-      <div className={styles.field}>
-        {label("description", "Description")}
-        <textarea
-          {...field("description")}
-          required
-          rows={12}
-          maxLength={maxLengths.description}
-        />
-      </div>
+      <Field
+        label="Description"
+        hint="What the job involves, what you're looking for and what you offer."
+        error={errors.description}
+      >
+        {(field) => (
+          <textarea
+            {...field}
+            name="description"
+            defaultValue={vacancy?.description}
+            required
+            rows={12}
+            maxLength={maxLengths.description}
+          />
+        )}
+      </Field>
 
       <div className={button.group}>
         <button className={button.primary} disabled={pending}>

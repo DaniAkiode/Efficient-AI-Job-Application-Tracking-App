@@ -2,18 +2,15 @@ import "server-only";
 import { randomInt } from "node:crypto";
 import { cache } from "react";
 import { getCurrentCompanyId } from "./company";
+import { isId } from "./id";
 import { getDatabase } from "./supabase";
 import type { PublicVacancy, Status, Vacancy, VacancyDetails } from "./vacancy";
-
-function isId(value: string) {
-  return /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value);
-}
 
 /** Makes the end of a public web address, such as "bar-manager-k3x9w2pf". */
 function createSlug(title: string) {
   const words = title
     .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "") // é becomes e
+    .replace(/\p{M}/gu, "") // é becomes e
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .slice(0, 60)

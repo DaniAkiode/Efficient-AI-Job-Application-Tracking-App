@@ -1,0 +1,15 @@
+.back {
+  margin-bottom: 1.5rem;
+  padding: 0.25rem 0;
+  color: var(--colour-text-muted);
+  background: none;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.back:hover {
+  color: var(--colour-brand);
+  text-decoration: underline;
+}

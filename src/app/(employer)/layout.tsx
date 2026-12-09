@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteHeader } from "@/components/site-header";
 import styles from "./layout.module.css";
 
 export const metadata: Metadata = {
@@ -11,16 +12,11 @@ export default function EmployerLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <>
-      <header className={styles.header}>
-        <div className={styles.bar}>
-          <Link href="/" className={styles.logo}>
-            HireFlow
-          </Link>
-          <nav aria-label="Main">
-            <Link href="/vacancies">Vacancies</Link>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader>
+        <nav aria-label="Main">
+          <Link href="/vacancies">Vacancies</Link>
+        </nav>
+      </SiteHeader>
       <main className={styles.main}>{children}</main>
     </>
   );

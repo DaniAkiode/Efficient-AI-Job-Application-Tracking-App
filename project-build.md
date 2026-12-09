@@ -13,7 +13,7 @@ Use made-up candidates only until Stage 9 is finished.
 |---|---|---|
 | 1. Set up | An empty app live on the web | Done |
 | 2. Vacancies | Employers can publish jobs | Done |
-| 3. Applications | Candidates can apply with a CV | Not started |
+| 3. Applications | Candidates can apply with a CV | Done |
 | 4. Candidates | Employers can add, view and delete candidates | Not started |
 | 5. Pipeline | Employers can move candidates through hiring stages | Not started |
 | 6. Emails | Candidates are told about their progress | Not started |
@@ -47,10 +47,10 @@ Use made-up candidates only until Stage 9 is finished.
 
 ## Stage 3: Applications
 
-- [ ] Create the applicant and application tables, so one person can apply for several jobs
-- [ ] Set up private CV storage
-- [ ] Add the application form, CV upload and privacy notice to the public job page
-- [ ] Show a simple list of applications for each vacancy on the employer pages
+- [x] Create the applicant and application tables, so one person can apply for several jobs
+- [x] Set up private CV storage
+- [x] Add the application form, CV upload and privacy notice to the public job page
+- [x] Show a simple list of applications for each vacancy on the employer pages
 
 **Done when:** you can apply from the public job page, the application appears in that vacancy's list, and the CV opens from there but has no public link.
 

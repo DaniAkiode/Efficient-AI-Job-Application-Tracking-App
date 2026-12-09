@@ -1,3 +1,5 @@
+import { readText } from "./form";
+
 export const jobTypes = {
   full_time: "Full-time",
   part_time: "Part-time",
@@ -53,26 +55,16 @@ export function readVacancyForm(
 ): { details: VacancyDetails } | { errors: VacancyErrors } {
   const errors: VacancyErrors = {};
 
-  function readText(name: keyof typeof maxLengths, missing?: string) {
-    const value = form.get(name);
-    // Browsers send line breaks as \r\n, which would count as two characters.
-    const text =
-      typeof value === "string" ? value.replace(/\r\n/g, "\n").trim() : "";
-    const max = maxLengths[name];
-
-    if (!text && missing) errors[name] = missing;
-    if (text.length > max) {
-      errors[name] = `Use ${max.toLocaleString("en-GB")} characters or fewer.`;
-    }
-    return text;
+  function read(name: keyof typeof maxLengths, missing?: string) {
+    return readText(form, name, errors, { max: maxLengths[name], missing });
   }
 
   const details = {
-    title: readText("title", "Enter a job title."),
-    location: readText("location", "Enter a location."),
+    title: read("title", "Enter a job title."),
+    location: read("location", "Enter a location."),
     job_type: form.get("job_type") as JobType,
-    salary: readText("salary") || null,
-    description: readText("description", "Enter a description."),
+    salary: read("salary") || null,
+    description: read("description", "Enter a description."),
   };
 
   if (!Object.hasOwn(jobTypes, String(details.job_type))) {

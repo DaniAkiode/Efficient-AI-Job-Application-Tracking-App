@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { BackButton } from "@/components/back-button";
 import { formatDate, jobTypes } from "@/lib/vacancy";
 import { getPublicVacancy } from "@/lib/vacancy-data";
+import { ApplicationForm } from "./application-form";
 import styles from "./page.module.css";
 
 type Props = PageProps<"/jobs/[slug]">;
@@ -20,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default function JobPage({ params }: Props) {
   return (
     <main className={styles.page}>
+      <BackButton />
       <Suspense fallback={<p>Loading job…</p>}>
         <Job params={params} />
       </Suspense>
@@ -28,7 +31,8 @@ export default function JobPage({ params }: Props) {
 }
 
 async function Job({ params }: Pick<Props, "params">) {
-  const job = await getPublicVacancy((await params).slug);
+  const { slug } = await params;
+  const job = await getPublicVacancy(slug);
   if (!job) notFound();
 
   if (job.status === "closed") {
@@ -44,7 +48,7 @@ async function Job({ params }: Pick<Props, "params">) {
   }
 
   return (
-    <article>
+    <>
       <p className={styles.company}>{job.company.name}</p>
       <h1>{job.title}</h1>
       <dl className={styles.facts}>
@@ -68,6 +72,7 @@ async function Job({ params }: Pick<Props, "params">) {
         </div>
       </dl>
       <p className={styles.description}>{job.description}</p>
-    </article>
+      <ApplicationForm slug={slug} companyName={job.company.name} />
+    </>
   );
 }

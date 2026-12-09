@@ -9,11 +9,16 @@ const nextConfig: NextConfig = {
   // site on Vercel only shows the home page.
   redirects() {
     if (!process.env.VERCEL) return [];
-    return ["/vacancies/:path*", "/jobs/:path*"].map((source) => ({
-      source,
-      destination: "/",
-      permanent: false,
-    }));
+    return ["/vacancies/:path*", "/applications/:path*", "/jobs/:path*"].map(
+      (source) => ({ source, destination: "/", permanent: false }),
+    );
+  },
+
+  experimental: {
+    serverActions: {
+      // Room for a 4 MB CV and the rest of the application form.
+      bodySizeLimit: "4.5mb",
+    },
   },
 };
 

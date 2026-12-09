@@ -8,6 +8,7 @@ import { SubmitButton } from "@/components/submit-button";
 import { jobTypes, type Vacancy } from "@/lib/vacancy";
 import { getVacancy } from "@/lib/vacancy-data";
 import { closeVacancy, publishVacancy } from "../actions";
+import { Applications } from "./applications";
 import styles from "../vacancies.module.css";
 
 type Props = PageProps<"/vacancies/[id]">;
@@ -39,6 +40,16 @@ async function VacancyContent({ params }: Pick<Props, "params">) {
       <section className={styles.card}>
         <PublishingControls vacancy={vacancy} />
       </section>
+
+      {vacancy.status !== "draft" && (
+        <section className={styles.card}>
+          <Suspense
+            fallback={<p className={styles.muted}>Loading applications…</p>}
+          >
+            <Applications vacancyId={vacancy.id} />
+          </Suspense>
+        </section>
+      )}
 
       <section className={styles.card}>
         <h2>Job details</h2>
