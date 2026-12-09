@@ -12,12 +12,20 @@ import { isId } from "./id";
 import { getDatabase } from "./supabase";
 import { getPublicVacancy } from "./vacancy-data";
 
+type Outcome = "saved" | "duplicate" | "closed" | "not_found";
+
 const closed: ApplicationProblem = {
   errors: {},
   message: "Sorry, this job is no longer taking applications.",
 };
 
-function getCvPath(applicationId: string, type: CvType) {
+const unreadable: ApplicationProblem = {
+  errors: {
+    cv: "We couldn't read this file. Try saving the CV as a PDF again.",
+  },
+};
+
+export function getCvPath(applicationId: string, type: CvType) {
   return `${applicationId}.${type}`;
 }
 
@@ -28,25 +36,18 @@ function isRealFile(contents: Buffer, type: CvType) {
     : contents.subarray(0, 4).equals(Buffer.from("PK\x03\x04")); // a zip, like all .docx files
 }
 
-/** Saves an application from a public job page. Returns null if it worked. */
-export async function saveApplication(
-  slug: string,
-  { name, email, phone, cv, cv_name, cv_type }: ApplicationDetails,
-): Promise<ApplicationProblem | null> {
-  const job = await getPublicVacancy(slug);
-  if (job?.status !== "published") return closed;
-
+/**
+ * Stores the CV, then calls `save` to save the application with the ID given.
+ * If the application isn't saved, the CV is removed again.
+ */
+async function saveWithCv(
+  { cv, cv_type }: ApplicationDetails,
+  save: (id: string) => Promise<Outcome>,
+): Promise<Outcome | "unreadable"> {
   const contents = Buffer.from(await cv.arrayBuffer());
-  if (!isRealFile(contents, cv_type)) {
-    return {
-      errors: {
-        cv: "We couldn't read this file. Try saving your CV as a PDF again.",
-      },
-    };
-  }
+  if (!isRealFile(contents, cv_type)) return "unreadable";
 
-  const database = await getDatabase();
-  const cvs = database.storage.from("cvs");
+  const cvs = (await getDatabase()).storage.from("cvs");
   const id = randomUUID();
   const cvPath = getCvPath(id, cv_type);
 
@@ -56,26 +57,85 @@ export async function saveApplication(
   });
   if (upload.error) throw upload.error;
 
-  const { data: outcome } = await database
-    .rpc("submit_application", {
-      p_id: id,
-      p_slug: slug,
-      p_email: email,
-      p_name: name,
-      p_phone: phone,
-      p_cv_name: cv_name,
-      p_cv_type: cv_type,
-    })
-    .throwOnError();
+  const outcome = await save(id);
+  if (outcome !== "saved") {
+    const removal = await cvs.remove([cvPath]);
+    if (removal.error) console.error("Couldn't remove an unused CV", removal.error);
+  }
+  return outcome;
+}
 
-  if (outcome === "saved") return null;
+/** Saves an application from a public job page. Returns null if it worked. */
+export async function saveApplication(
+  slug: string,
+  details: ApplicationDetails,
+): Promise<ApplicationProblem | null> {
+  const job = await getPublicVacancy(slug);
+  if (job?.status !== "published") return closed;
 
-  const removal = await cvs.remove([cvPath]);
-  if (removal.error) console.error("Couldn't remove an unused CV", removal.error);
+  const database = await getDatabase();
+  const outcome = await saveWithCv(details, async (id) => {
+    const { data } = await database
+      .rpc("submit_application", {
+        p_id: id,
+        p_slug: slug,
+        p_email: details.email,
+        p_name: details.name,
+        p_phone: details.phone,
+        p_cv_name: details.cv_name,
+        p_cv_type: details.cv_type,
+      })
+      .throwOnError();
+    return data;
+  });
 
+  if (outcome === "unreadable") return unreadable;
+  if (outcome === "closed") return closed;
   // Someone applying twice sees the usual message. Otherwise, anyone could type
   // in an email address to find out whether that person had applied.
-  return outcome === "duplicate" ? null : closed;
+  return null;
+}
+
+/** Adds a candidate to one of the current company's vacancies. Returns null if it worked. */
+export async function addCandidate(
+  vacancyId: string,
+  details: ApplicationDetails,
+): Promise<ApplicationProblem | null> {
+  const notFound = {
+    errors: {},
+    message: "This vacancy can't take candidates. It may have been deleted.",
+  };
+  if (!isId(vacancyId)) return notFound;
+
+  const database = await getDatabase();
+  const companyId = await getCurrentCompanyId();
+  const outcome = await saveWithCv(details, async (id) => {
+    const { data } = await database
+      .rpc("add_candidate", {
+        p_company_id: companyId,
+        p_vacancy_id: vacancyId,
+        p_id: id,
+        p_email: details.email,
+        p_name: details.name,
+        p_phone: details.phone,
+        p_cv_name: details.cv_name,
+        p_cv_type: details.cv_type,
+      })
+      .throwOnError();
+    return data;
+  });
+
+  if (outcome === "saved") return null;
+  if (outcome === "unreadable") return unreadable;
+  if (outcome === "duplicate") {
+    return {
+      errors: {
+        email:
+          "Someone with this email address is already a candidate for this job.",
+      },
+    };
+  }
+  return notFound;
 }
 
 export async function listApplications(
@@ -85,7 +145,7 @@ export async function listApplications(
   const { data } = await database
     .from("applications")
     .select(
-      "id, name, phone, cv_name, cv_type, created_at, applicants!inner (email)",
+      "id, applicant_id, name, phone, cv_name, cv_type, source, created_at, applicants!inner (email)",
     )
     .eq("vacancy_id", vacancyId)
     .eq("applicants.company_id", await getCurrentCompanyId())

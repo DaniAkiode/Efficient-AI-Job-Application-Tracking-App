@@ -1,15 +1,12 @@
 "use client";
 
-import { unstable_rethrow, useRouter } from "next/navigation";
-import { startTransition, useActionState } from "react";
-import button from "@/components/button.module.css";
-import { Field } from "@/components/field";
-import form from "@/components/form.module.css";
+import { useRouter } from "next/navigation";
 import {
-  maxLengths,
-  readApplicationForm,
-  type ApplicationProblem,
-} from "@/lib/application";
+  ApplicantFields,
+  ProblemSummary,
+  useApplicantForm,
+} from "@/components/applicant-fields";
+import button from "@/components/button.module.css";
 import { submitApplication } from "./actions";
 import styles from "./application-form.module.css";
 
@@ -23,109 +20,21 @@ export function ApplicationForm(props: Props) {
 }
 
 function Form({ slug, companyName }: Props) {
-  const [{ errors, ...problem }, formAction, pending] = useActionState(send, {
-    errors: {},
-  });
-
-  async function send(
-    _previous: ApplicationProblem,
-    data: FormData,
-  ): Promise<ApplicationProblem> {
-    // Check it here first, so mistakes show up before the CV is uploaded.
-    const check = readApplicationForm(data);
-    if ("errors" in check) return check;
-
-    try {
-      return await submitApplication(slug, data);
-    } catch (error) {
-      unstable_rethrow(error);
-      return {
-        errors: {},
-        message:
-          "Sorry, we couldn't send your application. Check your internet connection and try again.",
-      };
-    }
-  }
-
-  const message =
-    problem.message ??
-    (Object.keys(errors).length > 0 &&
-      "Your application hasn't been sent yet. Check the fields marked below.");
+  const { problem, pending, formProps } = useApplicantForm(
+    (data) => submitApplication(slug, data),
+    "Sorry, we couldn't send your application. Check your internet connection and try again.",
+  );
 
   return (
     <section className={styles.section}>
       <h2>Apply for this job</h2>
-      <form
-        className={form.form}
-        action={formAction}
-        onSubmit={(event) => {
-          // Submitting this way keeps what was typed if there are mistakes to fix.
-          event.preventDefault();
-          const data = new FormData(event.currentTarget);
-          startTransition(() => formAction(data));
-        }}
-      >
-        {message && (
-          <p role="alert" className={form.summary}>
-            {message}
-          </p>
-        )}
-
-        <Field label="Full name" error={errors.name}>
-          {(field) => (
-            <input
-              {...field}
-              name="name"
-              autoComplete="name"
-              required
-              maxLength={maxLengths.name}
-            />
-          )}
-        </Field>
-
-        <Field label="Email" error={errors.email}>
-          {(field) => (
-            <input
-              {...field}
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              maxLength={maxLengths.email}
-            />
-          )}
-        </Field>
-
-        <Field label="Phone" hint="Optional." error={errors.phone}>
-          {(field) => (
-            <input
-              {...field}
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              maxLength={maxLengths.phone}
-            />
-          )}
-        </Field>
-
-        <Field
-          label="CV"
-          hint="A PDF or Word (.docx) file, up to 4 MB."
-          error={errors.cv}
-        >
-          {(field) => (
-            <input
-              {...field}
-              name="cv"
-              type="file"
-              accept=".pdf,.docx"
-              required
-            />
-          )}
-        </Field>
-
+      <form {...formProps}>
+        <ProblemSummary
+          problem={problem}
+          notSent="Your application hasn't been sent yet."
+        />
+        <ApplicantFields errors={problem.errors} />
         <PrivacyNotice companyName={companyName} />
-
         <div className={button.group}>
           <button className={button.primary} disabled={pending}>
             {pending ? "Sending…" : "Send application"}

@@ -5,7 +5,7 @@ import button from "@/components/button.module.css";
 import { StatusBadge } from "@/components/status-badge";
 import { jobTypes } from "@/lib/vacancy";
 import { listVacancies } from "@/lib/vacancy-data";
-import styles from "./vacancies.module.css";
+import styles from "../pages.module.css";
 
 export const metadata: Metadata = { title: "Vacancies" };
 

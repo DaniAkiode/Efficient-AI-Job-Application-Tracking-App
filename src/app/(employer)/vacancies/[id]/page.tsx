@@ -9,7 +9,7 @@ import { jobTypes, type Vacancy } from "@/lib/vacancy";
 import { getVacancy } from "@/lib/vacancy-data";
 import { closeVacancy, publishVacancy } from "../actions";
 import { Applications } from "./applications";
-import styles from "../vacancies.module.css";
+import styles from "../../pages.module.css";
 
 type Props = PageProps<"/vacancies/[id]">;
 

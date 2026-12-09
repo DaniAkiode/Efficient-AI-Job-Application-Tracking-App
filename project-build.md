@@ -14,7 +14,7 @@ Use made-up candidates only until Stage 9 is finished.
 | 1. Set up | An empty app live on the web | Done |
 | 2. Vacancies | Employers can publish jobs | Done |
 | 3. Applications | Candidates can apply with a CV | Done |
-| 4. Candidates | Employers can add, view and delete candidates | Not started |
+| 4. Candidates | Employers can add, view and delete candidates | Done |
 | 5. Pipeline | Employers can move candidates through hiring stages | Not started |
 | 6. Emails | Candidates are told about their progress | Not started |
 | 7. Dashboard | Employers see all their hiring at a glance | Not started |
@@ -58,9 +58,9 @@ Use made-up candidates only until Stage 9 is finished.
 
 ## Stage 4: Candidates
 
-- [ ] Build the applicant profile: contact details, CV, application history and how they were added
-- [ ] Add a form for employers to add a candidate to a vacancy themselves
-- [ ] Let employers delete a candidate, including their CV
+- [x] Build the applicant profile: contact details, CV, application history and how they were added
+- [x] Add a form for employers to add a candidate to a vacancy themselves
+- [x] Let employers delete a candidate, including their CV
 
 **Done when:** a manually added candidate appears in the same list as one who applied online, and deleting a candidate removes all their data.
 

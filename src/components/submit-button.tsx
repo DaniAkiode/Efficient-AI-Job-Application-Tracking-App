@@ -8,7 +8,7 @@ export function SubmitButton({
   variant = "primary",
 }: {
   children: React.ReactNode;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "danger";
 }) {
   const { pending } = useFormStatus();
   return (

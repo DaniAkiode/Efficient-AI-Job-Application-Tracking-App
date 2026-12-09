@@ -9,9 +9,12 @@ const nextConfig: NextConfig = {
   // site on Vercel only shows the home page.
   redirects() {
     if (!process.env.VERCEL) return [];
-    return ["/vacancies/:path*", "/applications/:path*", "/jobs/:path*"].map(
-      (source) => ({ source, destination: "/", permanent: false }),
-    );
+    const featurePages = ["/vacancies", "/candidates", "/applications", "/jobs"];
+    return featurePages.map((page) => ({
+      source: `${page}/:path*`,
+      destination: "/",
+      permanent: false,
+    }));
   },
 
   experimental: {

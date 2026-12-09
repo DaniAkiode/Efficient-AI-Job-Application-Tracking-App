@@ -74,7 +74,55 @@
   margin-top: 1rem;
 }
 
+
+.intro {
+  max-width: 40rem;
+  margin-bottom: 1.5rem;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.details dt {
+  color: var(--colour-text-muted);
+  font-size: 0.9rem;
+}
+
+.history {
+  list-style: none;
+}
+
+.history li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--colour-border);
+  overflow-wrap: anywhere;
+}
+
+.history li:first-child {
+  margin-top: 0.75rem;
+}
+
+.history li:last-child {
+  padding-bottom: 0;
+}
+
+.history h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
 .link {
   color: var(--colour-brand);
+  font-weight: 600;
   overflow-wrap: anywhere;
 }

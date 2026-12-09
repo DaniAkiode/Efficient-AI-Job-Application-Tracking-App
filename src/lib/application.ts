@@ -10,14 +10,24 @@ export const cvTypes = {
 
 export type CvType = keyof typeof cvTypes;
 
+/** How an application arrived, worded to go before its date. */
+export const sources = {
+  online: "Applied online",
+  employer: "Added by you",
+};
+
+export type Source = keyof typeof sources;
+
 /** What an employer sees in a vacancy's list of applications. */
 export type Application = {
   id: string;
+  applicant_id: string;
   name: string;
   email: string;
   phone: string | null;
   cv_name: string;
   cv_type: CvType;
+  source: Source;
   created_at: string;
 };
 

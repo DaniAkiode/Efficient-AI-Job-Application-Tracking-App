@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { createVacancy } from "../actions";
 import { VacancyForm } from "../vacancy-form";
-import styles from "../vacancies.module.css";
+import styles from "../../pages.module.css";
 
 export const metadata: Metadata = { title: "New vacancy" };
 

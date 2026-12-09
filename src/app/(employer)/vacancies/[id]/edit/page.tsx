@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { getVacancy } from "@/lib/vacancy-data";
 import { updateVacancy } from "../../actions";
 import { VacancyForm } from "../../vacancy-form";
-import styles from "../../vacancies.module.css";
+import styles from "../../../pages.module.css";
 
 type Props = PageProps<"/vacancies/[id]/edit">;
 

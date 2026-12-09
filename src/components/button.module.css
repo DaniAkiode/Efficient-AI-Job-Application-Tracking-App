@@ -5,7 +5,8 @@
 }
 
 .primary,
-.secondary {
+.secondary,
+.danger {
   display: inline-block;
   padding: 0.625rem 1.125rem;
   border: 1px solid var(--colour-brand);
@@ -31,12 +32,23 @@
   border-color: var(--colour-border-strong);
 }
 
+.danger {
+  color: var(--colour-surface);
+  background: var(--colour-error);
+  border-color: var(--colour-error);
+}
+
+.danger:hover {
+  background: #8c1d17;
+}
+
 .secondary:hover {
   background: var(--colour-background);
 }
 
 .primary:disabled,
-.secondary:disabled {
+.secondary:disabled,
+.danger:disabled {
   opacity: 0.6;
   cursor: default;
 }
