@@ -19,7 +19,7 @@ Use made-up candidates only until Stage 11 is finished.
 | 6. Dashboard | Employers see all their hiring at a glance | Done |
 | 7. Accounts | Employers can sign up and log in, and the features go live | Done |
 | 8. Emails | Candidates are told about their progress | Not started |
-| 9. Security | The app is protected against common attacks and spam | In progress |
+| 9. Security | The app is protected against common attacks and spam | Done |
 | 10. Design | A polished, consistent look that works well on phones | Not started |
 | 11. Launch | A tested app, ready to show people | Not started |
 
