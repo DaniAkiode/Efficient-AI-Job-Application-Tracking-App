@@ -4,6 +4,33 @@
   gap: 0.25rem 1.5rem;
 }
 
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-left: auto;
+}
+
+.company {
+  color: var(--colour-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.logOut {
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.logOut:hover {
+  text-decoration: underline;
+}
+
 .main {
   max-width: var(--page-width);
   margin: 0 auto;

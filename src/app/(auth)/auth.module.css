@@ -1,0 +1,37 @@
+.main {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.main h1 {
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.intro {
+  margin-bottom: 1.5rem;
+  color: var(--colour-text-muted);
+}
+
+.done {
+  padding: 1rem 1.25rem;
+  background: var(--colour-surface);
+  border: 1px solid var(--colour-border);
+  border-radius: 0.75rem;
+}
+
+.links {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--colour-border);
+}
+
+.links a {
+  color: var(--colour-brand);
+  font-weight: 600;
+}

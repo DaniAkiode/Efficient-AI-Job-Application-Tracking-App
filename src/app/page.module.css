@@ -5,7 +5,21 @@
 }
 
 .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   padding: 1.5rem 0;
+}
+
+.login {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login:hover {
+  text-decoration: underline;
 }
 
 .logo {
@@ -34,10 +48,8 @@
   font-size: 1.2rem;
 }
 
-.intro .status {
-  color: var(--colour-brand);
-  font-size: 1rem;
-  font-weight: 600;
+.start {
+  margin-top: 2rem;
 }
 
 .features {

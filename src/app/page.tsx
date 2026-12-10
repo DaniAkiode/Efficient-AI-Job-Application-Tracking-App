@@ -1,3 +1,5 @@
+import Link from "next/link";
+import button from "@/components/button.module.css";
 import styles from "./page.module.css";
 
 const features = [
@@ -20,6 +22,9 @@ export default function Home() {
     <div className={styles.page}>
       <header className={styles.header}>
         <p className={styles.logo}>HireFlow</p>
+        <Link href="/login" className={styles.login}>
+          Log in
+        </Link>
       </header>
 
       <main>
@@ -29,7 +34,14 @@ export default function Home() {
             Post jobs, collect applications and track every candidate in one
             place, so good people don&apos;t get missed.
           </p>
-          <p className={styles.status}>Coming soon</p>
+          <div className={`${button.group} ${styles.start}`}>
+            <Link href="/signup" className={button.primary}>
+              Sign up free
+            </Link>
+            <Link href="/login" className={button.secondary}>
+              Log in
+            </Link>
+          </div>
         </section>
 
         <ul className={styles.features}>

@@ -11,7 +11,9 @@ You'll need Node.js 24 and a free [Supabase](https://supabase.com) account.
 1. In Supabase, create a project in the London region.
 2. Open the **SQL Editor**. For each file in [`supabase/migrations`](supabase/migrations), in order, paste in everything and click **Run**. Run each file only once.
 3. Copy `.env.example` to a new file called `.env.local`.
-4. In `.env.local`, fill in the project URL and a secret key from **Settings > API Keys**. Keep the secret key private, and don't add it to Vercel yet.
+4. In `.env.local`, fill in the project URL, the publishable key and a secret key from **Settings > API Keys**. Keep the secret key private.
+5. Under **Authentication > URL Configuration**, set the **Site URL** to `http://localhost:3000`, and add `http://localhost:3000/**` to **Redirect URLs**. Once the site is live, add its address the same way, such as `https://your-site.vercel.app/**`.
+6. Until Stage 8, turn off **Confirm email** under **Authentication > Sign In / Providers > Email**. Supabase's built-in email sender only delivers to members of your Supabase team, so new test accounts would never get their confirmation link.
 
 ### Start the app
 
@@ -20,4 +22,18 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000/dashboard. If another app is already using port 3000, run `npm run dev -- --port 3002` and use http://localhost:3002/dashboard instead.
+Then open http://localhost:3000 and sign up. Each account gets its own company. If another app is already using port 3000, run `npm run dev -- --port 3002`, use http://localhost:3002 instead, and add it to the Redirect URLs too.
+
+### Keep the test data (optional)
+
+Everything made before Stage 7 belongs to "Test Company". To see it, sign up, then run this in the SQL Editor with your email address:
+
+```sql
+update public.users
+set company_id = '00000000-0000-4000-8000-000000000001'
+where id = (select id from auth.users where email = 'you@example.com');
+```
+
+## Put it live
+
+Add the three values from `.env.local` to Vercel under **Settings > Environment Variables**, then push to `main`.

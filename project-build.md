@@ -17,7 +17,7 @@ Use made-up candidates only until Stage 9 is finished.
 | 4. Candidates | Employers can add, view and delete candidates | Done |
 | 5. Pipeline | Employers can move candidates through hiring stages | Done |
 | 6. Dashboard | Employers see all their hiring at a glance | Done |
-| 7. Accounts | Employers can sign up and log in, and the features go live | Not started |
+| 7. Accounts | Employers can sign up and log in, and the features go live | In progress |
 | 8. Emails | Candidates are told about their progress | Not started |
 | 9. Launch | A tested app, ready to show people | Not started |
 
@@ -82,13 +82,13 @@ Use made-up candidates only until Stage 9 is finished.
 
 ## Stage 7: Accounts
 
-- [ ] Create the user table, and link each user to a company
-- [ ] Build sign-up, login and logout, with the dashboard as the first page after login
-- [ ] Replace the test company with the logged-in user's company, and limit each company to its own data
-- [ ] Block logged-out visitors from employer pages
+- [x] Create the user table, and link each user to a company
+- [x] Build sign-up, login and logout, with the dashboard as the first page after login
+- [x] Replace the test company with the logged-in user's company, and limit each company to its own data
+- [x] Block logged-out visitors from employer pages
 - [ ] Connect the live site to Supabase, once everything above works
 
-Until Stage 8, account emails such as password resets use Supabase's built-in sender, which only sends a few emails an hour. That's fine for testing.
+Until Stage 8, account emails such as password resets use Supabase's built-in sender, which only sends a few emails an hour, and only to members of your Supabase team. That's fine for testing, but it means email confirmation stays off for now, so new accounts can log in straight away.
 
 **Done when:** you can sign up, log out and log back in, employer pages can't be opened while logged out, and two test companies can't see each other's vacancies, candidates or CVs.
 
@@ -98,6 +98,7 @@ Until Stage 8, account emails such as password resets use Supabase's built-in se
 
 - [ ] Connect Resend and verify the domain
 - [ ] Send Supabase's account emails, such as password resets, through Resend
+- [ ] Turn email confirmation back on, so each new account proves it owns its email address
 - [ ] Send a confirmation when someone applies, and a privacy notice when an employer adds someone
 - [ ] Send updates when a candidate changes stage, asking the employer to confirm before any rejection email
 - [ ] Connect the live site to Resend, once everything above works
