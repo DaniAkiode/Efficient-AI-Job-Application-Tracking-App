@@ -2,7 +2,7 @@
 
 We build one stage at a time. Each stage ends with something you can try in the browser, and the next one starts only when its "Done when" check passes. We'll plan the details of each stage when we reach it.
 
-We build the features first and add accounts near the end. Until Stage 8 there is no login, so:
+We build the features first and add accounts near the end. Until Stage 7 there is no login, so:
 
 - **Only run the features on your own computer.** Don't connect the live site to the database yet, or anyone could open the employer pages.
 - **Use one test company.** All data is linked to it from the start, so adding accounts later doesn't mean rebuilding.
@@ -17,8 +17,8 @@ Use made-up candidates only until Stage 9 is finished.
 | 4. Candidates | Employers can add, view and delete candidates | Done |
 | 5. Pipeline | Employers can move candidates through hiring stages | Done |
 | 6. Dashboard | Employers see all their hiring at a glance | Done |
-| 7. Emails | Candidates are told about their progress | Not started |
-| 8. Accounts | Employers can sign up and log in, and the features go live | Not started |
+| 7. Accounts | Employers can sign up and log in, and the features go live | Not started |
+| 8. Emails | Candidates are told about their progress | Not started |
 | 9. Launch | A tested app, ready to show people | Not started |
 
 ---
@@ -80,26 +80,29 @@ Use made-up candidates only until Stage 9 is finished.
 
 **Done when:** the numbers match the test data, and a new employer can tell what to do first.
 
-## Stage 7: Emails
+## Stage 7: Accounts
+
+- [ ] Create the user table, and link each user to a company
+- [ ] Build sign-up, login and logout, with the dashboard as the first page after login
+- [ ] Replace the test company with the logged-in user's company, and limit each company to its own data
+- [ ] Block logged-out visitors from employer pages
+- [ ] Connect the live site to Supabase, once everything above works
+
+Until Stage 8, account emails such as password resets use Supabase's built-in sender, which only sends a few emails an hour. That's fine for testing.
+
+**Done when:** you can sign up, log out and log back in, employer pages can't be opened while logged out, and two test companies can't see each other's vacancies, candidates or CVs.
+
+## Stage 8: Emails
 
 **You'll need:** a Resend account and a domain name you own. Domains usually cost money each year, and Resend needs one to email real candidates.
 
 - [ ] Connect Resend and verify the domain
+- [ ] Send Supabase's account emails, such as password resets, through Resend
 - [ ] Send a confirmation when someone applies, and a privacy notice when an employer adds someone
 - [ ] Send updates when a candidate changes stage, asking the employer to confirm before any rejection email
+- [ ] Connect the live site to Resend, once everything above works
 
 **Done when:** each email reaches a test inbox, and cancelling a rejection sends nothing and leaves the candidate where they were.
-
-## Stage 8: Accounts
-
-- [ ] Create the user table, and link each user to a company
-- [ ] Build sign-up, login and logout, with the dashboard as the first page after login
-- [ ] Send Supabase's account emails, such as password resets, through Resend
-- [ ] Replace the test company with the logged-in user's company, and limit each company to its own data
-- [ ] Block logged-out visitors from employer pages
-- [ ] Connect the live site to Supabase and Resend, once everything above works
-
-**Done when:** you can sign up, log out and log back in, employer pages can't be opened while logged out, and two test companies can't see each other's vacancies, candidates or CVs.
 
 **Milestone:** the full app is live. Time yourself from sign-up to first application; the target is under 10 minutes.
 
