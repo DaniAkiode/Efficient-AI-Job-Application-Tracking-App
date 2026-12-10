@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { authCookieOptions } from "./lib/auth-cookies";
 
 /** Pages only for employers who are logged in. Everyone else goes to `to`. */
 const loggedInOnly = [
@@ -35,6 +36,7 @@ export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
   const auth = createServerClient(url, publishableKey, {
+    cookieOptions: authCookieOptions,
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll(cookiesToSet, headers) {

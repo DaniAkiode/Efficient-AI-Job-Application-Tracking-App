@@ -7,6 +7,7 @@ import {
   type ApplicationProblem,
 } from "@/lib/application";
 import { saveApplication } from "@/lib/application-data";
+import { checkForm, refusalMessages } from "@/lib/protection";
 
 export async function submitApplication(
   slug: string,
@@ -14,6 +15,9 @@ export async function submitApplication(
 ): Promise<ApplicationProblem> {
   const result = readApplicationForm(form);
   if ("errors" in result) return result;
+
+  const refusal = await checkForm("application");
+  if (refusal) return { errors: {}, message: refusalMessages[refusal] };
 
   const problem = await saveApplication(slug, result.details);
   if (problem) return problem;

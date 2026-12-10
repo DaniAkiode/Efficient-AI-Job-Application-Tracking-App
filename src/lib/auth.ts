@@ -2,6 +2,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { io } from "next/cache";
 import { cookies } from "next/headers";
+import { authCookieOptions } from "./auth-cookies";
 import { getAuthSettings } from "./supabase";
 
 /**
@@ -13,6 +14,7 @@ export async function getAuth() {
   const { url, publishableKey } = getAuthSettings();
 
   return createServerClient(url, publishableKey, {
+    cookieOptions: authCookieOptions,
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll(cookiesToSet) {

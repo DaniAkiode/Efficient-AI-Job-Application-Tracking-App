@@ -5,6 +5,12 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { readAccountForm, type AccountFormState } from "@/lib/account";
 import { getAuth } from "@/lib/auth";
+import { isLeakedPassword } from "@/lib/leaked-passwords";
+import {
+  checkForm,
+  refusalMessages,
+  type ProtectedForm,
+} from "@/lib/protection";
 
 const tryLater: AccountFormState = {
   errors: {},
@@ -25,6 +31,22 @@ async function getSiteAddress() {
   return `https://${request.get("host")}`;
 }
 
+/** Refuses bots, and forms sent too often. Returns null if the form can go ahead. */
+async function protect(
+  form: ProtectedForm,
+  email: string,
+): Promise<AccountFormState | null> {
+  const refusal = await checkForm(form, email);
+  return refusal && { errors: {}, message: refusalMessages[refusal] };
+}
+
+const leaked: AccountFormState = {
+  errors: {
+    password:
+      "This password has appeared in a data breach, so it's easy to guess. Choose a different one.",
+  },
+};
+
 function isRateLimit(error: AuthError) {
   return error.status === 429 || error.code === "over_email_send_rate_limit";
 }
@@ -39,6 +61,10 @@ export async function signUp(
     { newPassword: true },
   );
   if (Object.keys(errors).length > 0) return { errors };
+
+  const refused = await protect("signUp", email);
+  if (refused) return refused;
+  if (await isLeakedPassword(password)) return leaked;
 
   const auth = await getAuth();
   const { data, error } = await auth.auth.signUp({
@@ -92,6 +118,9 @@ export async function logIn(
   ]);
   if (Object.keys(errors).length > 0) return { errors };
 
+  const refused = await protect("logIn", email);
+  if (refused) return refused;
+
   const auth = await getAuth();
   const { error } = await auth.auth.signInWithPassword({ email, password });
 
@@ -130,6 +159,9 @@ export async function sendPasswordReset(
   const { email, errors } = readAccountForm(form, ["email"]);
   if (Object.keys(errors).length > 0) return { errors };
 
+  const refused = await protect("passwordReset", email);
+  if (refused) return refused;
+
   const auth = await getAuth();
   const { error } = await auth.auth.resetPasswordForEmail(email, {
     redirectTo: `${await getSiteAddress()}/auth/confirm?next=/reset-password`,
@@ -156,6 +188,8 @@ export async function choosePassword(
     newPassword: true,
   });
   if (Object.keys(errors).length > 0) return { errors };
+
+  if (await isLeakedPassword(password)) return leaked;
 
   const auth = await getAuth();
   const { error } = await auth.auth.updateUser({ password });

@@ -45,7 +45,7 @@ function Form({ slug, companyName }: Props) {
   );
 }
 
-// Stage 9: add how long applications are kept and how to contact the company.
+// Stage 11: add how long applications are kept and how to contact the company.
 function PrivacyNotice({ companyName }: Pick<Props, "companyName">) {
   return (
     <div className={styles.privacy}>

@@ -7,7 +7,7 @@ We build the features first and add accounts near the end. Until Stage 7 there i
 - **Only run the features on your own computer.** Don't connect the live site to the database yet, or anyone could open the employer pages.
 - **Use one test company.** All data is linked to it from the start, so adding accounts later doesn't mean rebuilding.
 
-Use made-up candidates only until Stage 9 is finished.
+Use made-up candidates only until Stage 11 is finished.
 
 | Stage | What you'll have at the end | Status |
 |---|---|---|
@@ -19,7 +19,9 @@ Use made-up candidates only until Stage 9 is finished.
 | 6. Dashboard | Employers see all their hiring at a glance | Done |
 | 7. Accounts | Employers can sign up and log in, and the features go live | Done |
 | 8. Emails | Candidates are told about their progress | Not started |
-| 9. Launch | A tested app, ready to show people | Not started |
+| 9. Security | The app is protected against common attacks and spam | In progress |
+| 10. Design | A polished, consistent look that works well on phones | Not started |
+| 11. Launch | A tested app, ready to show people | Not started |
 
 ---
 
@@ -107,10 +109,32 @@ Until Stage 8, account emails such as password resets use Supabase's built-in se
 
 **Milestone:** the full app is live. Time yourself from sign-up to first application; the target is under 10 minutes.
 
-## Stage 9: Launch
+## Stage 9: Security
+
+- [x] Add security headers, so browsers block common attacks such as other sites showing HireFlow pages inside their own
+- [x] Protect the application, sign-up and login forms from bots and spam, and limit how often each can be sent
+- [x] Turn on Supabase's Security Advisor and fix anything it finds
+- [x] Get automatic alerts when a package the app uses needs a security update
+- [x] Check every employer page, form and CV link, to make sure no company can ever reach another's data
+
+**Done when:** a free header check of the live site, such as the MDN HTTP Observatory, finds no serious problems, a form sent too many times is refused, the Security Advisor shows nothing unexplained, and a second test company can't reach any of the first company's data.
+
+The Security Advisor will always show two things on Supabase's free plan. "RLS Enabled No Policy" on each table is deliberate: only the app's server can use them. "Leaked password protection disabled" is a paid feature, so the app does the same check itself with the free Pwned Passwords service.
+
+## Stage 10: Design
+
+- [ ] Choose the look: colours, fonts, spacing and a simple logo
+- [ ] Redesign the home page, so it explains HireFlow and leads to sign-up
+- [ ] Apply the look to every page: the menu, dashboard, forms, pipeline board, and the loading, empty and error messages
+- [ ] Make every page work well on a phone
+- [ ] Give the emails from Stage 8 the same look
+- [ ] Check accessibility: colour contrast, keyboard use and screen readers
+
+**Done when:** every page looks like part of one product on a computer and a phone, and an accessibility check such as Lighthouse finds no serious problems.
+
+## Stage 11: Launch
 
 - [ ] Test the whole journey on a computer and a phone
-- [ ] Review security: company data separation, CV access and spam protection on the public form
 - [ ] Set how long CVs are kept, and write the privacy policy
 - [ ] Add demo data and a README for your portfolio
 

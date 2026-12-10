@@ -1,0 +1,14 @@
+# Opens a pull request when a package the app uses has an update. Security
+# fixes arrive as soon as they're published; other updates once a week.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # One pull request for all small updates, rather than one each.
+      minor-and-patch:
+        update-types: [minor, patch]
+    open-pull-requests-limit: 5
+
