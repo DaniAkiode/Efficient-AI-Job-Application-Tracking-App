@@ -1,10 +1,14 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { sendStageUpdate } from "@/lib/candidate-emails";
 import type { Stage } from "@/lib/pipeline";
 import { moveApplication } from "@/lib/pipeline-data";
 
-/** Moves a candidate's application to another stage. Returns a message if it couldn't. */
+/**
+ * Moves a candidate's application to another stage, and emails them about it.
+ * Returns a message if either didn't work.
+ */
 export async function moveCandidate(
   applicationId: string,
   stage: Stage,
@@ -14,7 +18,11 @@ export async function moveCandidate(
   // Show the board as it now is, even if the candidate has gone.
   refresh();
 
-  return outcome === "not_found"
-    ? "This candidate couldn't be moved. They may have been deleted."
-    : null;
+  if (outcome === "not_found") {
+    return "This candidate couldn't be moved. They may have been deleted.";
+  }
+  if (outcome === "moved" && !(await sendStageUpdate(applicationId, stage))) {
+    return "The candidate was moved, but we couldn't email them. You'll need to tell them yourself.";
+  }
+  return null;
 }

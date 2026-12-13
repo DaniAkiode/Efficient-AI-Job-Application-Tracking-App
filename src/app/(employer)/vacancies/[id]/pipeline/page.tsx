@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import button from "@/components/button.module.css";
 import { listApplications } from "@/lib/application-data";
+import { areEmailsOn } from "@/lib/email";
 import { getVacancy } from "@/lib/vacancy-data";
 import styles from "../../../pages.module.css";
 import { Board } from "./board";
@@ -31,6 +32,7 @@ async function Pipeline({ params }: Pick<Props, "params">) {
   if (!vacancy || vacancy.status === "draft") notFound();
 
   const applications = await listApplications(vacancy.id);
+  const emailsOn = areEmailsOn();
 
   return (
     <>
@@ -55,8 +57,10 @@ async function Pipeline({ params }: Pick<Props, "params">) {
         {applications.length === 0
           ? "Nobody has applied yet. Candidates appear under Applied when they apply or when you add them."
           : "Drag a candidate to another column, or use their Move button."}
+        {emailsOn &&
+          " We email candidates when they move forward, and ask you before sending a rejection."}
       </p>
-      <Board applications={applications} />
+      <Board applications={applications} emailsOn={emailsOn} />
     </>
   );
 }

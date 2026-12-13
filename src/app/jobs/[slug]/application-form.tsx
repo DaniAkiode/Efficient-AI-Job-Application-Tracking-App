@@ -7,6 +7,7 @@ import {
   useApplicantForm,
 } from "@/components/applicant-fields";
 import button from "@/components/button.module.css";
+import { getPrivacyNotice, icoUrl } from "@/lib/privacy";
 import { submitApplication } from "./actions";
 import styles from "./application-form.module.css";
 
@@ -45,25 +46,16 @@ function Form({ slug, companyName }: Props) {
   );
 }
 
-// Stage 11: add how long applications are kept and how to contact the company.
 function PrivacyNotice({ companyName }: Pick<Props, "companyName">) {
+  const { use, rights } = getPrivacyNotice(companyName);
+
   return (
     <div className={styles.privacy}>
       <h3>How your information is used</h3>
+      <p>{use}</p>
       <p>
-        {companyName} will use your details and CV to consider you for this job
-        and to contact you about it. The legal basis is {companyName}&apos;s
-        legitimate interest in recruiting staff. HireFlow, the service that runs
-        this page, stores them privately on {companyName}&apos;s behalf.
-      </p>
-      <p>
-        You can ask {companyName} for a copy of your information, ask them to
-        correct or delete it, or object to how it&apos;s used. You can also
-        complain to the{" "}
-        <a href="https://ico.org.uk/make-a-complaint/">
-          Information Commissioner&apos;s Office
-        </a>
-        .
+        {rights} You can also complain to the{" "}
+        <a href={icoUrl}>Information Commissioner&apos;s Office</a>.
       </p>
     </div>
   );

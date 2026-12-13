@@ -15,6 +15,7 @@ import { stages, type Stage } from "@/lib/pipeline";
 import { formatDate } from "@/lib/vacancy";
 import { moveCandidate } from "./actions";
 import styles from "./board.module.css";
+import { RejectDialog } from "./reject-dialog";
 
 const stageList = Object.keys(stages) as Stage[];
 
@@ -24,7 +25,13 @@ type Move = { id: string; stage: Stage };
  * The pipeline: a column for each stage. Candidates move by dragging their card,
  * or with the card's Move menu, which also works on phones and with a keyboard.
  */
-export function Board({ applications }: { applications: Application[] }) {
+export function Board({
+  applications,
+  emailsOn,
+}: {
+  applications: Application[];
+  emailsOn: boolean;
+}) {
   // Moves show straight away, before the server has saved them.
   const [cards, showMove] = useOptimistic(
     applications,
@@ -38,12 +45,22 @@ export function Board({ applications }: { applications: Application[] }) {
   const [dragged, setDragged] = useState<Application | null>(null);
   const [dropTarget, setDropTarget] = useState<Stage | null>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
+  const [rejecting, setRejecting] = useState<{
+    card: Application;
+    refocus: boolean;
+  } | null>(null);
   const [status, setStatus] = useState("");
   const [problem, setProblem] = useState<string | null>(null);
 
-  function move(card: Application, stage: Stage, refocus: boolean) {
+  /** Moves a card, after checking first if that would send a rejection email. */
+  function requestMove(card: Application, stage: Stage, refocus: boolean) {
     if (card.stage === stage) return;
 
+    if (stage === "rejected" && emailsOn) setRejecting({ card, refocus });
+    else move(card, stage, refocus);
+  }
+
+  function move(card: Application, stage: Stage, refocus: boolean) {
     setProblem(null);
     setStatus(`Moved ${card.name} to ${stages[stage]}.`);
     // A card in a new column is a new element, so focus would otherwise be lost.
@@ -115,7 +132,7 @@ export function Board({ applications }: { applications: Application[] }) {
               onDrop={(event) => {
                 if (!dragged || !canDrop) return;
                 event.preventDefault();
-                move(dragged, stage, false);
+                requestMove(dragged, stage, false);
                 endDrag();
               }}
             >
@@ -138,7 +155,7 @@ export function Board({ applications }: { applications: Application[] }) {
                     dragging={card.id === dragged?.id}
                     onDragStart={() => setDragged(card)}
                     onDragEnd={endDrag}
-                    onMove={(stage) => move(card, stage, true)}
+                    onMove={(stage) => requestMove(card, stage, true)}
                   />
                 ))}
               </ul>
@@ -146,6 +163,17 @@ export function Board({ applications }: { applications: Application[] }) {
           );
         })}
       </div>
+
+      {rejecting && (
+        <RejectDialog
+          name={rejecting.card.name}
+          onConfirm={() => {
+            setRejecting(null);
+            move(rejecting.card, "rejected", rejecting.refocus);
+          }}
+          onCancel={() => setRejecting(null)}
+        />
+      )}
     </>
   );
 }

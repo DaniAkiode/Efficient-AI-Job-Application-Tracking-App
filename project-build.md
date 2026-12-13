@@ -18,10 +18,10 @@ Use made-up candidates only until Stage 11 is finished.
 | 5. Pipeline | Employers can move candidates through hiring stages | Done |
 | 6. Dashboard | Employers see all their hiring at a glance | Done |
 | 7. Accounts | Employers can sign up and log in, and the features go live | Done |
-| 8. Emails | Candidates are told about their progress | Not started |
+| 8. Emails | Candidates are told about their progress, tested with your own email address | Done |
 | 9. Security | The app is protected against common attacks and spam | Done |
 | 10. Design | A polished, consistent look that works well on phones | Not started |
-| 11. Launch | A tested app, ready to show people | Not started |
+| 11. Launch | A tested app that can email anyone, ready to show people | Not started |
 
 ---
 
@@ -90,24 +90,21 @@ Use made-up candidates only until Stage 11 is finished.
 - [x] Block logged-out visitors from employer pages
 - [x] Connect the live site to Supabase, once everything above works
 
-Until Stage 8, account emails such as password resets use Supabase's built-in sender, which only sends a few emails an hour, and only to members of your Supabase team. That's fine for testing, but it means email confirmation stays off for now, so new accounts can log in straight away.
+Until Stage 11, account emails such as password resets use Supabase's built-in sender, which only sends a few emails an hour, and only to members of your Supabase team. That's fine for testing, but it means email confirmation stays off for now, so new accounts can log in straight away.
 
 **Done when:** you can sign up, log out and log back in, employer pages can't be opened while logged out, and two test companies can't see each other's vacancies, candidates or CVs.
 
 ## Stage 8: Emails
 
-**You'll need:** a Resend account and a domain name you own. Domains usually cost money each year, and Resend needs one to email real candidates.
+**You'll need:** a free Resend account.
 
-- [ ] Connect Resend and verify the domain
-- [ ] Send Supabase's account emails, such as password resets, through Resend
-- [ ] Turn email confirmation back on, so each new account proves it owns its email address
-- [ ] Send a confirmation when someone applies, and a privacy notice when an employer adds someone
-- [ ] Send updates when a candidate changes stage, asking the employer to confirm before any rejection email
-- [ ] Connect the live site to Resend, once everything above works
+Without a domain name, Resend only delivers to your own Resend account's address. That's enough to build and test the emails for free. The parts that need a domain are in Stage 11, and until then the live site sends no candidate emails.
 
-**Done when:** each email reaches a test inbox, and cancelling a rejection sends nothing and leaves the candidate where they were.
+- [x] Connect the app on your computer to Resend
+- [x] Send a confirmation when someone applies, and a privacy notice when an employer adds someone
+- [x] Send updates when a candidate moves forward a stage, asking the employer to confirm before any rejection email
 
-**Milestone:** the full app is live. Time yourself from sign-up to first application; the target is under 10 minutes.
+**Done when:** each email reaches your own inbox, and cancelling a rejection sends nothing and leaves the candidate where they were.
 
 ## Stage 9: Security
 
@@ -134,8 +131,14 @@ The Security Advisor will always show two things on Supabase's free plan. "RLS E
 
 ## Stage 11: Launch
 
+**You'll need:** a domain name you own, which costs a few pounds a year. Resend needs one to email anyone but you.
+
+- [ ] Verify the domain with Resend
+- [ ] Send Supabase's account emails, such as password resets, through Resend
+- [ ] Turn email confirmation back on, so each new account proves it owns its email address
+- [ ] Connect the live site to Resend, once everything above works
 - [ ] Test the whole journey on a computer and a phone
 - [ ] Set how long CVs are kept, and write the privacy policy
 - [ ] Add demo data and a README for your portfolio
 
-**Done when:** someone who has never seen HireFlow can sign up, publish a job and receive an application within 10 minutes, without help.
+**Done when:** emails reach people other than you, and someone who has never seen HireFlow can sign up, publish a job and receive an application within 10 minutes, without help.

@@ -1,5 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
+import { after } from "next/server";
 import {
   cvTypes,
   type Application,
@@ -7,10 +8,11 @@ import {
   type ApplicationProblem,
   type CvType,
 } from "./application";
-import { getCurrentCompanyId } from "./company";
+import { sendApplicationReceived, sendPrivacyNotice } from "./candidate-emails";
+import { getCurrentCompany, getCurrentCompanyId } from "./company";
 import { isId } from "./id";
 import { getDatabase } from "./supabase";
-import { getPublicVacancy } from "./vacancy-data";
+import { getPublicVacancy, getVacancy } from "./vacancy-data";
 
 type Outcome = "saved" | "duplicate" | "closed" | "not_found";
 
@@ -91,6 +93,16 @@ export async function saveApplication(
 
   if (outcome === "unreadable") return unreadable;
   if (outcome === "closed") return closed;
+  if (outcome === "saved") {
+    // Sent after the page has loaded, so how long it takes doesn't give away
+    // whether this person had already applied.
+    after(() =>
+      sendApplicationReceived(details.email, {
+        title: job.title,
+        companyName: job.company.name,
+      }),
+    );
+  }
   // Someone applying twice sees the usual message. Otherwise, anyone could type
   // in an email address to find out whether that person had applied.
   return null;
@@ -108,11 +120,14 @@ export async function addCandidate(
   if (!isId(vacancyId)) return notFound;
 
   const database = await getDatabase();
-  const companyId = await getCurrentCompanyId();
+  const company = await getCurrentCompany();
+  const vacancy = await getVacancy(vacancyId);
+  if (!vacancy) return notFound;
+
   const outcome = await saveWithCv(details, async (id) => {
     const { data } = await database
       .rpc("add_candidate", {
-        p_company_id: companyId,
+        p_company_id: company.id,
         p_vacancy_id: vacancyId,
         p_id: id,
         p_email: details.email,
@@ -125,7 +140,15 @@ export async function addCandidate(
     return data;
   });
 
-  if (outcome === "saved") return null;
+  if (outcome === "saved") {
+    after(() =>
+      sendPrivacyNotice(details.email, details.name, {
+        title: vacancy.title,
+        companyName: company.name,
+      }),
+    );
+    return null;
+  }
   if (outcome === "unreadable") return unreadable;
   if (outcome === "duplicate") {
     return {
