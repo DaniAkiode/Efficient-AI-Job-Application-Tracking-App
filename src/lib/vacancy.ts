@@ -56,7 +56,11 @@ export function readVacancyForm(
   const errors: VacancyErrors = {};
 
   function read(name: keyof typeof maxLengths, missing?: string) {
-    return readText(form, name, errors, { max: maxLengths[name], missing });
+    return readText(form, name, errors, {
+      max: maxLengths[name],
+      missing,
+      multiline: name === "description",
+    });
   }
 
   const details = {

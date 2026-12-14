@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Initials } from "@/components/initials";
 import { listCandidates } from "@/lib/candidate-data";
 import { formatDate } from "@/lib/vacancy";
 import styles from "../pages.module.css";
@@ -40,9 +41,12 @@ async function CandidateList() {
       {candidates.map((candidate) => (
         <li key={candidate.id}>
           <Link href={`/candidates/${candidate.id}`} className={styles.row}>
-            <div>
-              <h2>{candidate.name}</h2>
-              <p className={styles.muted}>{candidate.email}</p>
+            <div className={styles.person}>
+              <Initials name={candidate.name} />
+              <div>
+                <h2>{candidate.name}</h2>
+                <p className={styles.muted}>{candidate.email}</p>
+              </div>
             </div>
             <p className={styles.muted}>
               {candidate.applicationCount === 1

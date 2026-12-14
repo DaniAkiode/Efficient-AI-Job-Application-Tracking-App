@@ -1,7 +1,7 @@
 import "server-only";
 import { getCurrentCompany } from "./company";
 import { areEmailsOn, sendEmail } from "./email";
-import { stages, type Stage, type StageChange } from "./pipeline";
+import { sendsUpdate, type Stage, type StageChange } from "./pipeline";
 import { getPrivacyNotice, icoUrl } from "./privacy";
 import { getDatabase } from "./supabase";
 
@@ -74,12 +74,9 @@ const updates: Record<Exclude<Stage, "applied">, (job: Job) => string[]> = {
   ],
 };
 
-const stageOrder = Object.keys(stages) as Stage[];
-
 /**
- * Emails a candidate about the move just made. Moves backwards are usually
- * corrections, so they send nothing. Returns false if an email should have been
- * sent but wasn't.
+ * Emails a candidate about the move just made, if it's one they're told about.
+ * Returns false if an email should have been sent but wasn't.
  */
 export async function sendStageUpdate(
   applicationId: string,
@@ -114,9 +111,7 @@ export async function sendStageUpdate(
     // Someone may have deleted or moved the candidate again in the meantime.
     const change = data?.stage_changes[0];
     if (!data || change?.to_stage !== stage) return true;
-    if (stageOrder.indexOf(stage) < stageOrder.indexOf(change.from_stage)) {
-      return true;
-    }
+    if (!sendsUpdate(change.from_stage, stage)) return true;
 
     const job = { title: data.vacancies.title, companyName: company.name };
     return await sendEmail({

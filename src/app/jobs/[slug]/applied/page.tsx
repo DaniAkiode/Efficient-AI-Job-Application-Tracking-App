@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import button from "@/components/button.module.css";
+import { FlowLines } from "@/components/flow-lines";
 import { getPublicVacancy } from "@/lib/vacancy-data";
 import styles from "../page.module.css";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = { title: "Application sent – HireFlow" };
 export default function AppliedPage({ params }: Props) {
   return (
     <main className={styles.page}>
+      <FlowLines className={styles.lines} />
       <Suspense fallback={<p>Loading…</p>}>
         <Confirmation params={params} />
       </Suspense>

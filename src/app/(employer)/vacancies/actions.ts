@@ -1,9 +1,10 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { redirect } from "next/navigation";
+import { redirect, RedirectType } from "next/navigation";
 import { readVacancyForm, type VacancyErrors } from "@/lib/vacancy";
 import * as vacancies from "@/lib/vacancy-data";
+import * as deletion from "@/lib/vacancy-deletion";
 
 export async function createVacancy(
   _previous: VacancyErrors,
@@ -36,4 +37,12 @@ export async function publishVacancy(id: string) {
 export async function closeVacancy(id: string) {
   await vacancies.closeVacancy(id);
   refresh();
+}
+
+export async function deleteVacancy(id: string) {
+  await deletion.deleteVacancy(id);
+
+  // Forget pages visited earlier, so none of them still show the vacancy.
+  refresh();
+  redirect("/vacancies", RedirectType.replace);
 }

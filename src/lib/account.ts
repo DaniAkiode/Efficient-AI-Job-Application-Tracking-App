@@ -1,4 +1,4 @@
-import { readText } from "./form";
+import { isEmail, readText } from "./form";
 
 export const maxLengths = { company: 100, email: 254, password: 72 };
 export const minPasswordLength = 8;
@@ -40,7 +40,7 @@ export function readAccountForm(
       max: maxLengths.email,
       missing: "Enter your email address.",
     }).toLowerCase();
-    if (!errors.email && !/^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(email)) {
+    if (!errors.email && !isEmail(email)) {
       errors.email = "Enter an email address like name@example.com.";
     }
   }

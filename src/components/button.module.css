@@ -7,48 +7,56 @@
 .primary,
 .secondary,
 .danger {
-  display: inline-block;
-  padding: 0.625rem 1.125rem;
-  border: 1px solid var(--colour-brand);
-  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.875rem;
+  padding: 0.5rem 1.25rem;
+  border: none;
+  border-radius: 0.625rem;
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
+  transition: transform 0.15s ease;
 }
 
 .primary {
-  color: var(--colour-surface);
-  background: var(--colour-brand);
-}
-
-.primary:hover {
-  background: var(--colour-brand-dark);
+  color: var(--colour-button-text);
+  background: var(--colour-button);
+  box-shadow:
+    0 4px 0 var(--colour-button-edge),
+    0 10px calc(34px * var(--glow)) var(--colour-glow);
 }
 
 .secondary {
   color: var(--colour-text);
   background: var(--colour-surface);
-  border-color: var(--colour-border-strong);
+  box-shadow: inset 0 0 0 1.5px var(--colour-border-strong);
 }
 
 .danger {
-  color: var(--colour-surface);
-  background: var(--colour-error);
-  border-color: var(--colour-error);
+  color: var(--colour-danger-text);
+  background: var(--colour-danger);
 }
 
+.primary:hover,
+.secondary:hover,
 .danger:hover {
-  background: #8c1d17;
+  transform: translateY(-2px);
 }
 
-.secondary:hover {
-  background: var(--colour-background);
+.primary:active,
+.secondary:active,
+.danger:active {
+  transform: translateY(2px);
 }
 
 .primary:disabled,
 .secondary:disabled,
 .danger:disabled {
   opacity: 0.6;
+  transform: none;
   cursor: default;
 }

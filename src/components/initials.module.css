@@ -1,0 +1,17 @@
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--colour-brand);
+  background: var(--colour-raised);
+  border-radius: 0.625rem;
+  box-shadow:
+    inset 0 1px 0 var(--colour-highlight),
+    0 0 0 1px var(--colour-border),
+    0 5px 12px var(--colour-shadow);
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}

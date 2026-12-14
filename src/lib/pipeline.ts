@@ -14,6 +14,16 @@ export function isStage(value: unknown): value is Stage {
   return typeof value === "string" && Object.hasOwn(stages, value);
 }
 
+const stageOrder = Object.keys(stages);
+
+/**
+ * Whether candidates are emailed about a move. Moves backwards are usually
+ * corrections, so they send nothing.
+ */
+export function sendsUpdate(from: Stage, to: Stage) {
+  return stageOrder.indexOf(to) > stageOrder.indexOf(from);
+}
+
 /** One move in a candidate's history. */
 export type StageChange = {
   from_stage: Stage;

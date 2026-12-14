@@ -1,0 +1,31 @@
+/* Sets --stage and --stage-text, the colours of a pipeline stage. */
+
+.applied {
+  --stage: var(--stage-applied);
+  --stage-text: var(--stage-applied-text);
+}
+
+.screening {
+  --stage: var(--stage-screening);
+  --stage-text: var(--stage-screening-text);
+}
+
+.interview {
+  --stage: var(--stage-interview);
+  --stage-text: var(--stage-interview-text);
+}
+
+.offer {
+  --stage: var(--stage-offer);
+  --stage-text: var(--stage-offer-text);
+}
+
+.hired {
+  --stage: var(--stage-hired);
+  --stage-text: var(--stage-hired-text);
+}
+
+.rejected {
+  --stage: var(--stage-rejected);
+  --stage-text: var(--stage-rejected-text);
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BackButton } from "@/components/back-button";
+import { FlowLines } from "@/components/flow-lines";
 import { formatDate, jobTypes } from "@/lib/vacancy";
 import { getPublicVacancy } from "@/lib/vacancy-data";
 import { ApplicationForm } from "./application-form";
@@ -22,11 +23,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default function JobPage({ params }: Props) {
   return (
     <main className={styles.page}>
+      <FlowLines className={styles.lines} />
       <BackButton />
       <Suspense fallback={<p>Loading job…</p>}>
         <Job params={params} />
       </Suspense>
     </main>
+  );
+}
+
+/** Fits long job titles on the page by making them smaller. */
+function Title({ children }: { children: string }) {
+  return (
+    <h1 className={children.length > 22 ? styles.longTitle : styles.title}>
+      {children}
+    </h1>
   );
 }
 
@@ -39,7 +50,7 @@ async function Job({ params }: Pick<Props, "params">) {
     return (
       <>
         <p className={styles.company}>{job.company.name}</p>
-        <h1>{job.title}</h1>
+        <Title>{job.title}</Title>
         <p className={styles.closed}>
           This job has closed and is no longer taking applications.
         </p>
@@ -47,32 +58,34 @@ async function Job({ params }: Pick<Props, "params">) {
     );
   }
 
+  const facts = {
+    Location: job.location,
+    "Job type": jobTypes[job.job_type],
+    Salary: job.salary,
+    Posted: formatDate(job.published_at),
+  };
+
   return (
     <>
-      <p className={styles.company}>{job.company.name}</p>
-      <h1>{job.title}</h1>
-      <dl className={styles.facts}>
+      <p className={styles.company}>{job.company.name} is hiring</p>
+      <Title>{job.title}</Title>
+      <div className={styles.columns}>
         <div>
-          <dt>Location</dt>
-          <dd>{job.location}</dd>
+          <dl className={styles.facts}>
+            {Object.entries(facts).map(
+              ([name, fact]) =>
+                fact && (
+                  <div key={name}>
+                    <dt>{name}</dt>
+                    <dd>{fact}</dd>
+                  </div>
+                ),
+            )}
+          </dl>
+          <p className={styles.description}>{job.description}</p>
         </div>
-        <div>
-          <dt>Job type</dt>
-          <dd>{jobTypes[job.job_type]}</dd>
-        </div>
-        {job.salary && (
-          <div>
-            <dt>Salary</dt>
-            <dd>{job.salary}</dd>
-          </div>
-        )}
-        <div>
-          <dt>Posted</dt>
-          <dd>{formatDate(job.published_at)}</dd>
-        </div>
-      </dl>
-      <p className={styles.description}>{job.description}</p>
-      <ApplicationForm slug={slug} companyName={job.company.name} />
+        <ApplicationForm slug={slug} companyName={job.company.name} />
+      </div>
     </>
   );
 }

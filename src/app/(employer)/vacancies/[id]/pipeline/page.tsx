@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import button from "@/components/button.module.css";
 import { listApplications } from "@/lib/application-data";
 import { areEmailsOn } from "@/lib/email";
+import { jobTypes } from "@/lib/vacancy";
 import { getVacancy } from "@/lib/vacancy-data";
 import styles from "../../../pages.module.css";
 import { Board } from "./board";
@@ -18,12 +19,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function PipelinePage({ params }: Props) {
   return (
-    // The board needs more room than other pages.
-    <div data-wide-page>
-      <Suspense fallback={<p className={styles.muted}>Loading pipeline…</p>}>
-        <Pipeline params={params} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<p className={styles.muted}>Loading pipeline…</p>}>
+      <Pipeline params={params} />
+    </Suspense>
   );
 }
 
@@ -38,27 +36,29 @@ async function Pipeline({ params }: Pick<Props, "params">) {
     <>
       <div className={styles.heading}>
         <div>
-          <h1>Pipeline</h1>
-          <p className={styles.muted}>
-            For{" "}
-            <Link href={`/vacancies/${vacancy.id}`} className={styles.link}>
-              {vacancy.title}
-            </Link>
+          <p className={styles.eyebrow}>
+            Pipeline · {vacancy.location} · {jobTypes[vacancy.job_type]}
           </p>
+          <h1>{vacancy.title}</h1>
         </div>
-        <Link
-          href={`/vacancies/${vacancy.id}/add-candidate`}
-          className={button.secondary}
-        >
-          Add candidate
-        </Link>
+        <div className={button.group}>
+          <Link href={`/vacancies/${vacancy.id}`} className={button.secondary}>
+            Job details
+          </Link>
+          <Link
+            href={`/vacancies/${vacancy.id}/add-candidate`}
+            className={button.primary}
+          >
+            Add candidate
+          </Link>
+        </div>
       </div>
       <p className={styles.intro}>
         {applications.length === 0
           ? "Nobody has applied yet. Candidates appear under Applied when they apply or when you add them."
           : "Drag a candidate to another column, or use their Move button."}
         {emailsOn &&
-          " We email candidates when they move forward, and ask you before sending a rejection."}
+          " We'll ask you to confirm each move, and tell you if it sends them an email."}
       </p>
       <Board applications={applications} emailsOn={emailsOn} />
     </>

@@ -1,4 +1,4 @@
-import { readText } from "./form";
+import { cleanText, isEmail, readText } from "./form";
 import type { Stage } from "./pipeline";
 
 /** Vercel accepts up to 4.5 MB at a time, so this leaves room for the other fields. */
@@ -66,12 +66,12 @@ function getCvType(file: File): CvType | undefined {
 }
 
 function cleanFileName(name: string, type: CvType) {
-  const title = name
-    .slice(0, -(type.length + 1))
-    .replace(/[\p{Cc}\\/]/gu, "")
-    .slice(0, 150)
-    .toWellFormed()
-    .trim();
+  const title = cleanText(
+    name
+      .slice(0, -(type.length + 1))
+      .replace(/[\\/]/g, "")
+      .slice(0, 150),
+  );
   return `${title || "CV"}.${type}`;
 }
 
@@ -94,7 +94,7 @@ export function readApplicationForm(
   }).toLowerCase();
   const phone = readText(form, "phone", errors, { max: maxLengths.phone });
 
-  if (!errors.email && !/^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(email)) {
+  if (!errors.email && !isEmail(email)) {
     errors.email = "Enter an email address like name@example.com.";
   }
 

@@ -1,14 +1,14 @@
-import Link from "next/link";
+import { DisplaySettings } from "./display-settings";
+import { Logo } from "./logo";
 import styles from "./site-header.module.css";
 
-/** The bar across the top of the page. Any links go after the logo. */
+/** The bar across the top of public pages. Any links go on the right. */
 export function SiteHeader({ children }: { children?: React.ReactNode }) {
   return (
     <header className={styles.header}>
-      <div className={styles.bar}>
-        <Link href="/" className={styles.logo}>
-          HireFlow
-        </Link>
+      <Logo />
+      <div className={styles.links}>
+        <DisplaySettings className={styles.link} />
         {children}
       </div>
     </header>

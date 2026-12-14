@@ -7,6 +7,12 @@
   padding: 4rem 1.5rem;
 }
 
+.message h1 {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  line-height: 1.05;
+}
+
 .message a {
   color: var(--colour-brand);
+  font-weight: 600;
 }

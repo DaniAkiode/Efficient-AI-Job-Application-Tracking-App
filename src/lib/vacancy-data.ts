@@ -59,6 +59,8 @@ export const getVacancy = cache(async (id: string): Promise<Vacancy | null> => {
 export const getPublicVacancy = cache(
   async (slug: string): Promise<PublicVacancy | null> => {
     const database = await getDatabase();
+    if (!/^[a-z0-9-]{1,80}$/.test(slug)) return null;
+
     const { data } = await database
       .from("vacancies")
       .select(

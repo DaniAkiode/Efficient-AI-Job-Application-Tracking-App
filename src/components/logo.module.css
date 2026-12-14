@@ -1,0 +1,21 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  color: var(--colour-text);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+/* Pink in light mode, white in dark mode. */
+.top {
+  fill: var(--colour-button);
+}
+
+.bottom {
+  fill: var(--colour-teal);
+}

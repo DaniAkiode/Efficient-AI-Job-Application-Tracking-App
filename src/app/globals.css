@@ -1,30 +1,89 @@
+/*
+ * Every colour is light-dark(light mode, dark mode). Which one is used follows
+ * the visitor's device, unless they choose in the display settings.
+ */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
-  --colour-background: #f7f8f6;
-  --colour-surface: #ffffff;
-  --colour-text: #17231d;
-  --colour-text-muted: #526058;
-  --colour-border: #dce2dd;
-  --colour-border-strong: #87938c;
-  --colour-brand: #14694a;
-  --colour-brand-dark: #0e4f37;
-  --colour-error: #b3261e;
+  --colour-background: light-dark(#f4f6f6, #070a0a);
+  --colour-surface: light-dark(#ffffff, #101716);
+  --colour-raised: light-dark(#ffffff, #1a2322);
+  --colour-input: light-dark(#f8fafa, #0a0f0f);
+  --colour-text: light-dark(#121212, #ffffff);
+  --colour-text-muted: light-dark(#55605e, #a9b8b5);
+  --colour-border: light-dark(#d5dbda, #29312f);
+  --colour-border-strong: light-dark(#75817e, #788883);
 
-  --page-width: 56rem;
+  /* Links and small accents, which need to be readable as text. */
+  --colour-brand: light-dark(#b80f58, #1fe0cc);
+  /* Large blocks, with --colour-ink on top. */
+  --colour-accent: light-dark(#ff5ca3, #1fe0cc);
+  --colour-teal: light-dark(#1fc7b6, #1fe0cc);
+  --colour-ink: #070a0a;
 
-  /* One colour for each pipeline stage, used for marks beside the text. */
-  --colour-stage-applied: #3a78b0;
-  --colour-stage-screening: #7d57b8;
-  --colour-stage-interview: #c79a1e;
-  --colour-stage-offer: #d0742a;
-  --colour-stage-hired: var(--colour-brand);
-  --colour-stage-rejected: var(--colour-border-strong);
+  --colour-button: light-dark(#ff5ca3, #ffffff);
+  --colour-button-text: #070a0a;
+  --colour-button-edge: light-dark(#c73a7b, #8fa5a1);
+  --colour-error: light-dark(#b3261e, #ff9a91);
+  --colour-danger: light-dark(#b3261e, #ff9a91);
+  --colour-danger-text: light-dark(#ffffff, #070a0a);
+
+  /* Depth: a lit top edge, the thickness of a pass, shadows and glow. */
+  --colour-highlight: light-dark(#ffffff, rgb(255 255 255 / 0.2));
+  --colour-pass-edge: light-dark(#bcc7c5, #9fb3af);
+  --colour-pass-brand: light-dark(#b80f58, #00635a);
+  --colour-shadow: light-dark(rgb(18 18 18 / 0.14), rgb(0 0 0 / 0.6));
+  --colour-glow: light-dark(rgb(255 92 163 / 0.3), rgb(31 224 204 / 0.35));
+  --colour-strand: light-dark(rgb(18 18 18 / 0.1), rgb(255 255 255 / 0.13));
+  --colour-pulse: light-dark(#1fc7b6, #ffffff);
+
+  /* Each pipeline stage, getting brighter on the way to being hired. */
+  --stage-applied: light-dark(#dce3e2, #33423f);
+  --stage-applied-text: light-dark(#070a0a, #ffffff);
+  --stage-screening: light-dark(#a9e8e0, #0b5f57);
+  --stage-screening-text: light-dark(#070a0a, #ffffff);
+  --stage-interview: light-dark(#1fc7b6, #14a899);
+  --stage-interview-text: #070a0a;
+  --stage-offer: light-dark(#ffb8d6, #6bf0e1);
+  --stage-offer-text: #070a0a;
+  --stage-hired: light-dark(#ff5ca3, #ffffff);
+  --stage-hired-text: #070a0a;
+  --stage-rejected: light-dark(#2b3432, #161e1d);
+  --stage-rejected-text: #ffffff;
+
+  --shadow-card:
+    inset 0 1px 0 var(--colour-highlight), 0 0 0 1px var(--colour-border),
+    0 12px 28px var(--colour-shadow);
+
+  --font-heading: var(--font-sora), "Arial Black", sans-serif;
+
+  /* Changed by the display settings. */
+  --glow: 1;
+  --pace: 1;
 }
 
-/* Pages such as the pipeline board use more of a wide screen. */
-:root:has([data-wide-page]) {
-  --page-width: 80rem;
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-glow="off"] {
+  --glow: 0;
+}
+
+:root[data-glow="strong"] {
+  --glow: 2;
+}
+
+:root[data-speed="slow"] {
+  --pace: 2;
+}
+
+:root[data-speed="fast"] {
+  --pace: 0.5;
 }
 
 *,
@@ -41,4 +100,39 @@ body {
   background: var(--colour-background);
   font-family: var(--font-geist), system-ui, sans-serif;
   line-height: 1.5;
+}
+
+h1 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--colour-teal);
+  outline-offset: 2px;
+}
+
+/* No movement: chosen in the display settings, or asked for by the device. */
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="on"]) *,
+  :root:not([data-motion="on"]) *::before,
+  :root:not([data-motion="on"]) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

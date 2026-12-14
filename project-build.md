@@ -20,7 +20,7 @@ Use made-up candidates only until Stage 11 is finished.
 | 7. Accounts | Employers can sign up and log in, and the features go live | Done |
 | 8. Emails | Candidates are told about their progress, tested with your own email address | Done |
 | 9. Security | The app is protected against common attacks and spam | Done |
-| 10. Design | A polished, consistent look that works well on phones | Not started |
+| 10. Design | A polished, consistent look that works well on phones | In progress |
 | 11. Launch | A tested app that can email anyone, ready to show people | Not started |
 
 ---
@@ -43,6 +43,7 @@ Use made-up candidates only until Stage 11 is finished.
 - [x] Create the company and vacancy tables, readable only by the app's server, and add one test company
 - [x] Build the vacancy list and the create and edit forms
 - [x] Add publish and close buttons
+- [x] Let employers delete a vacancy, with its applications and CVs
 - [x] Give each published vacancy a public page with a unique URL
 
 **Done when:** you can create, edit, publish and close a vacancy, and the public page opens for a published job but not for a draft.
@@ -102,9 +103,9 @@ Without a domain name, Resend only delivers to your own Resend account's address
 
 - [x] Connect the app on your computer to Resend
 - [x] Send a confirmation when someone applies, and a privacy notice when an employer adds someone
-- [x] Send updates when a candidate moves forward a stage, asking the employer to confirm before any rejection email
+- [x] Send updates when a candidate moves forward a stage, asking the employer to confirm every move first
 
-**Done when:** each email reaches your own inbox, and cancelling a rejection sends nothing and leaves the candidate where they were.
+**Done when:** each email reaches your own inbox, and cancelling a move sends nothing and leaves the candidate where they were.
 
 ## Stage 9: Security
 
@@ -112,6 +113,7 @@ Without a domain name, Resend only delivers to your own Resend account's address
 - [x] Protect the application, sign-up and login forms from bots and spam, and limit how often each can be sent
 - [x] Turn on Supabase's Security Advisor and fix anything it finds
 - [x] Get automatic alerts when a package the app uses needs a security update
+- [x] Clean everything typed into a form, and check it can't run as code, change a database query or add people to an email
 - [x] Check every employer page, form and CV link, to make sure no company can ever reach another's data
 
 **Done when:** a free header check of the live site, such as the MDN HTTP Observatory, finds no serious problems, a form sent too many times is refused, the Security Advisor shows nothing unexplained, and a second test company can't reach any of the first company's data.
@@ -120,12 +122,13 @@ The Security Advisor will always show two things on Supabase's free plan. "RLS E
 
 ## Stage 10: Design
 
-- [ ] Choose the look: colours, fonts, spacing and a simple logo
-- [ ] Redesign the home page, so it explains HireFlow and leads to sign-up
-- [ ] Apply the look to every page: the menu, dashboard, forms, pipeline board, and the loading, empty and error messages
-- [ ] Make every page work well on a phone
+- [x] Choose the look: colours, fonts, spacing and a simple logo
+- [x] Add a light mode, a dark mode and settings for the moving effects
+- [x] Redesign the home page, so it explains HireFlow and leads to sign-up
+- [x] Apply the look to every page: the menu, dashboard, forms, pipeline board, and the loading, empty and error messages
+- [x] Make every page work well on a phone
 - [ ] Give the emails from Stage 8 the same look
-- [ ] Check accessibility: colour contrast, keyboard use and screen readers
+- [ ] Check accessibility: colour contrast and labels pass an automated check; still to try with a keyboard and a screen reader
 
 **Done when:** every page looks like part of one product on a computer and a phone, and an accessibility check such as Lighthouse finds no serious problems.
 

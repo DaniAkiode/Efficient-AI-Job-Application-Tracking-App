@@ -1,0 +1,135 @@
+.columns {
+  display: grid;
+  gap: 2.5rem;
+}
+
+/* The lanyard hangs from the top of the page. */
+.person {
+  --strap-length: 6.5rem;
+
+  width: 100%;
+  max-width: 22rem;
+  margin: -2.5rem auto 0;
+}
+
+.initials {
+  overflow: hidden;
+  font-family: var(--font-heading);
+  font-size: 7.5rem;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.07em;
+  white-space: nowrap;
+}
+
+.name {
+  font-size: 2.25rem;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.details {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.details dt {
+  color: var(--colour-text-muted);
+  font-size: 0.875rem;
+}
+
+.details dd {
+  font-weight: 600;
+}
+
+.details a {
+  color: inherit;
+}
+
+.history {
+  display: grid;
+  align-content: start;
+  gap: 1.375rem;
+  min-width: 0;
+}
+
+.application {
+  overflow: hidden;
+  background: var(--colour-surface);
+  border-radius: 1.125rem;
+  box-shadow: var(--shadow-card);
+  overflow-wrap: anywhere;
+}
+
+.application header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 1rem 1.375rem;
+  color: var(--stage-text);
+  background: var(--stage);
+  border-bottom: 1px solid var(--colour-border);
+  font-weight: 700;
+}
+
+.application h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.application h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.application h3 a:hover {
+  text-decoration: underline;
+}
+
+.body {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: 1.125rem 1.375rem 1.375rem;
+}
+
+.moves {
+  width: 100%;
+  list-style: none;
+}
+
+.moves li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--colour-border);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 60rem) {
+  .columns {
+    grid-template-columns: minmax(17rem, 22rem) minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+
+  .person {
+    margin-left: 0;
+  }
+}

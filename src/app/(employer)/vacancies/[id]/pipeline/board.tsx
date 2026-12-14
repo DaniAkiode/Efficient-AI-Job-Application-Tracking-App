@@ -10,12 +10,13 @@ import {
   useState,
 } from "react";
 import { CvLink } from "@/components/cv-link";
+import stageStyles from "@/components/stage.module.css";
 import { sources, type Application } from "@/lib/application";
-import { stages, type Stage } from "@/lib/pipeline";
+import { sendsUpdate, stages, type Stage } from "@/lib/pipeline";
 import { formatDate } from "@/lib/vacancy";
 import { moveCandidate } from "./actions";
 import styles from "./board.module.css";
-import { RejectDialog } from "./reject-dialog";
+import { MoveDialog } from "./move-dialog";
 
 const stageList = Object.keys(stages) as Stage[];
 
@@ -24,6 +25,7 @@ type Move = { id: string; stage: Stage };
 /**
  * The pipeline: a column for each stage. Candidates move by dragging their card,
  * or with the card's Move menu, which also works on phones and with a keyboard.
+ * Phones show one stage at a time, chosen with the buttons at the top.
  */
 export function Board({
   applications,
@@ -42,22 +44,21 @@ export function Board({
           : card,
       ),
   );
+  const [shown, setShown] = useState<Stage>("applied");
   const [dragged, setDragged] = useState<Application | null>(null);
   const [dropTarget, setDropTarget] = useState<Stage | null>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
-  const [rejecting, setRejecting] = useState<{
+  const [request, setRequest] = useState<{
     card: Application;
+    stage: Stage;
     refocus: boolean;
   } | null>(null);
   const [status, setStatus] = useState("");
   const [problem, setProblem] = useState<string | null>(null);
 
-  /** Moves a card, after checking first if that would send a rejection email. */
+  /** Asks the employer to confirm a move before anything happens. */
   function requestMove(card: Application, stage: Stage, refocus: boolean) {
-    if (card.stage === stage) return;
-
-    if (stage === "rejected" && emailsOn) setRejecting({ card, refocus });
-    else move(card, stage, refocus);
+    if (card.stage !== stage) setRequest({ card, stage, refocus });
   }
 
   function move(card: Application, stage: Stage, refocus: boolean) {
@@ -96,6 +97,24 @@ export function Board({
         </p>
       )}
 
+      <div role="group" aria-label="Stage to show" className={styles.tabs}>
+        {stageList.map((stage) => (
+          <button
+            key={stage}
+            id={`show-${stage}`}
+            type="button"
+            aria-pressed={shown === stage}
+            className={stageStyles[stage]}
+            onClick={() => setShown(stage)}
+          >
+            {stages[stage]}
+            <span className={styles.count}>
+              {cards.filter((card) => card.stage === stage).length}
+            </span>
+          </button>
+        ))}
+      </div>
+
       <div className={styles.board}>
         {stageList.map((stage) => {
           const column = cards
@@ -112,7 +131,8 @@ export function Board({
               aria-labelledby={`stage-${stage}`}
               className={[
                 styles.column,
-                styles[stage],
+                stageStyles[stage],
+                shown === stage && styles.shown,
                 dropTarget === stage && styles.target,
               ]
                 .filter(Boolean)
@@ -164,14 +184,17 @@ export function Board({
         })}
       </div>
 
-      {rejecting && (
-        <RejectDialog
-          name={rejecting.card.name}
+      {request && (
+        <MoveDialog
+          name={request.card.name}
+          from={request.card.stage}
+          to={request.stage}
+          sendsEmail={emailsOn && sendsUpdate(request.card.stage, request.stage)}
           onConfirm={() => {
-            setRejecting(null);
-            move(rejecting.card, "rejected", rejecting.refocus);
+            setRequest(null);
+            move(request.card, request.stage, request.refocus);
           }}
-          onCancel={() => setRejecting(null)}
+          onCancel={() => setRequest(null)}
         />
       )}
     </>
@@ -197,8 +220,13 @@ function Card({
   const menuButton = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (focus) menuButton.current?.focus();
-  }, [focus]);
+    if (!focus) return;
+    menuButton.current?.focus();
+    // On a phone, the card has moved to a stage that isn't showing.
+    if (document.activeElement !== menuButton.current) {
+      document.getElementById(`show-${card.stage}`)?.focus();
+    }
+  }, [focus, card.stage]);
 
   return (
     <li
@@ -212,6 +240,7 @@ function Card({
       }}
       onDragEnd={onDragEnd}
     >
+      <span aria-hidden="true" className={styles.slot} />
       <h3>
         {/* Dragging from the name moves the card, not the link. */}
         <Link href={`/candidates/${card.applicant_id}`} draggable={false}>
@@ -249,7 +278,11 @@ function Card({
                 .filter((stage) => stage !== card.stage)
                 .map((stage) => (
                   <li key={stage}>
-                    <button type="button" onClick={() => onMove(stage)}>
+                    <button
+                      type="button"
+                      className={stageStyles[stage]}
+                      onClick={() => onMove(stage)}
+                    >
                       {stages[stage]}
                     </button>
                   </li>

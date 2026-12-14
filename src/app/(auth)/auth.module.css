@@ -1,14 +1,24 @@
 .main {
-  max-width: 28rem;
-  margin: 0 auto;
-  padding: 3rem 1.5rem 4rem;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 28rem);
+  justify-content: center;
+  min-height: 36rem;
+  padding: 1.5rem 1.25rem 6rem;
+}
+
+.lines {
+  top: 1rem;
+  left: 0;
+  width: 100%;
+  height: 30rem;
 }
 
 .main h1 {
   margin-bottom: 0.5rem;
-  font-size: 2rem;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: 2.25rem;
+  line-height: 1.1;
 }
 
 .intro {
@@ -18,16 +28,16 @@
 
 .done {
   padding: 1rem 1.25rem;
-  background: var(--colour-surface);
-  border: 1px solid var(--colour-border);
+  background: var(--colour-input);
+  border: 1px solid var(--colour-border-strong);
   border-radius: 0.75rem;
 }
 
 .links {
   display: grid;
   gap: 0.5rem;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--colour-border);
 }
 

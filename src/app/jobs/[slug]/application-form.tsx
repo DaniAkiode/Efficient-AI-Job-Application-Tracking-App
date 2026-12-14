@@ -7,6 +7,7 @@ import {
   useApplicantForm,
 } from "@/components/applicant-fields";
 import button from "@/components/button.module.css";
+import { Pass } from "@/components/pass";
 import { getPrivacyNotice, icoUrl } from "@/lib/privacy";
 import { submitApplication } from "./actions";
 import styles from "./application-form.module.css";
@@ -27,8 +28,7 @@ function Form({ slug, companyName }: Props) {
   );
 
   return (
-    <section className={styles.section}>
-      <h2>Apply for this job</h2>
+    <Pass top={<h2 className={styles.heading}>Apply for this job</h2>}>
       <form {...formProps}>
         <ProblemSummary
           problem={problem}
@@ -42,7 +42,7 @@ function Form({ slug, companyName }: Props) {
           </button>
         </div>
       </form>
-    </section>
+    </Pass>
   );
 }
 

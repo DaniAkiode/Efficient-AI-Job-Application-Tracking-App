@@ -3,10 +3,10 @@ import styles from "./message.module.css";
 
 export default function NotFound() {
   return (
-    <div className={styles.message}>
+    <main className={styles.message}>
       <h1>Page not found</h1>
       <p>The link may be wrong, or the page may no longer be available.</p>
       <Link href="/">Go to the home page</Link>
-    </div>
+    </main>
   );
 }

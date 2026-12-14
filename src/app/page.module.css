@@ -1,77 +1,226 @@
 .page {
-  max-width: 68rem;
-  margin: 0 auto;
-  padding: 0 1.5rem 4rem;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
 }
 
+.lines {
+  top: 1rem;
+  left: 0;
+  width: 100%;
+  height: 42rem;
+
+  /* Faint where there's text in front. */
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.3) 40%, black 60%);
+}
+
+/* Above the lanyards, so the links can always be used. */
 .header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.5rem 0;
+  position: relative;
+  z-index: 1;
 }
 
-.login {
-  color: inherit;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.login:hover {
-  text-decoration: underline;
-}
-
-.logo {
-  color: var(--colour-brand);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+.main {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
 }
 
 .intro {
-  max-width: 40rem;
-  padding: clamp(3rem, 10vw, 7rem) 0;
+  display: grid;
+  align-items: center;
+  gap: 3rem;
+  padding: 2rem 0 5rem;
+}
+
+.words {
+  display: grid;
+  justify-items: start;
+  gap: 1.625rem;
 }
 
 .intro h1 {
-  font-size: clamp(2.5rem, 7vw, 4rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+  font-size: clamp(2.625rem, 6.2vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
 }
 
-.intro p {
-  margin-top: 1.5rem;
-  color: var(--colour-text-muted);
-  font-size: 1.2rem;
+.intro em {
+  color: var(--colour-brand);
+  font-style: normal;
 }
 
-.start {
-  margin-top: 2rem;
+.words p {
+  max-width: 26rem;
+  font-size: 1.25rem;
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.4vw, 1.125rem);
+}
+
+.candidate {
+  --strap-width: 1.25rem;
+  --pass-top: var(--stage);
+
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 11.25rem;
+}
+
+/* Small passes, with less room around what's on them. */
+.candidate > div > div {
+  border-radius: 1.125rem;
+}
+
+.candidate > div > div > div {
+  padding-inline: 0.875rem;
+}
+
+.candidate strong {
+  display: block;
+  line-height: 1.2;
+}
+
+.candidate p {
+  margin-top: 0.25rem;
+  color: var(--colour-brand);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.initials {
+  color: var(--stage-text);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
 }
 
 .features {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  gap: 1.25rem;
   list-style: none;
 }
 
 .features li {
-  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 20rem;
+  padding: 1.75rem;
   background: var(--colour-surface);
-  border: 1px solid var(--colour-border);
-  border-radius: 0.75rem;
+  border-radius: 1.375rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease;
+}
+
+.features li:hover {
+  transform: translateY(-5px);
 }
 
 .features h2 {
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.1;
 }
 
-.features p {
-  margin-top: 0.5rem;
+.features h2 + p {
+  margin-top: 0.75rem;
   color: var(--colour-text-muted);
+  font-size: 1.05rem;
+}
+
+.example {
+  padding: 1rem 1.125rem;
+  color: var(--colour-ink);
+  background: #ffffff;
+  border-radius: 0.875rem;
+  box-shadow:
+    0 0 0 1px var(--colour-border),
+    0 5px 0 1px var(--colour-pass-edge),
+    0 18px calc(40px * var(--glow)) var(--colour-glow);
+  overflow-wrap: anywhere;
+}
+
+.example strong {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+}
+
+.steps {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  height: 5.75rem;
+}
+
+.steps span {
+  flex: 1;
+  background: var(--stage);
+  border-radius: 0.5rem;
+  box-shadow: inset 0 0 0 1px var(--colour-border);
+}
+
+.steps span:nth-child(1) {
+  height: 28%;
+}
+
+.steps span:nth-child(2) {
+  height: 46%;
+}
+
+.steps span:nth-child(3) {
+  height: 64%;
+}
+
+.steps span:nth-child(4) {
+  height: 82%;
+}
+
+.steps span:nth-child(5) {
+  height: 100%;
+  box-shadow: 0 0 calc(36px * var(--glow)) var(--colour-glow);
+}
+
+.ending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 6rem 0;
+}
+
+.ending h2 {
+  max-width: 15ch;
+  font-size: clamp(2.25rem, 4.8vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+@media (min-width: 60rem) {
+  .intro {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    padding-top: 1.5rem;
+  }
+
+  /* The lanyards hang from above the page, to the left of the header's links. */
+  .passes {
+    align-self: start;
+    padding-right: 6.5rem;
+    margin-top: -8rem;
+  }
+}
+
+@media (max-width: 60rem) {
+  .candidate {
+    --strap-length: 4rem !important;
+  }
 }

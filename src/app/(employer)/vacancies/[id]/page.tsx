@@ -68,6 +68,22 @@ async function VacancyContent({ params }: Pick<Props, "params">) {
           </Link>
         </div>
       </section>
+
+      <section className={styles.delete}>
+        <div>
+          <h2>Delete this vacancy</h2>
+          <p className={styles.muted}>
+            Permanently removes the vacancy, its applications and their CVs from
+            HireFlow.
+          </p>
+        </div>
+        <Link
+          href={`/vacancies/${vacancy.id}/delete`}
+          className={button.danger}
+        >
+          Delete vacancy
+        </Link>
+      </section>
     </>
   );
 }

@@ -1,0 +1,45 @@
+.lines {
+  position: absolute;
+  z-index: -1;
+  fill: none;
+  pointer-events: none;
+}
+
+.line {
+  stroke: var(--colour-strand);
+  stroke-width: 1.5;
+}
+
+.pulse {
+  stroke: var(--colour-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 7 93;
+  stroke-dashoffset: 40;
+  animation: pulse calc(6s * var(--pace)) linear infinite;
+  animation-delay: calc(var(--delay) * var(--pace));
+}
+
+.lines g:nth-child(3n + 2) .pulse {
+  stroke: var(--colour-pulse);
+}
+
+/* Small screens have no room beside the text. */
+@media (max-width: 48rem) {
+  .lines {
+    opacity: 0.35;
+  }
+}
+
+:root[data-lines="off"] .lines {
+  display: none;
+}
+
+@keyframes pulse {
+  from {
+    stroke-dashoffset: 107;
+  }
+  to {
+    stroke-dashoffset: 7;
+  }
+}

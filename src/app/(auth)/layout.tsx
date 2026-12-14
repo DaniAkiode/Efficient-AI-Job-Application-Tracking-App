@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { FlowLines } from "@/components/flow-lines";
+import { Pass } from "@/components/pass";
 import { SiteHeader } from "@/components/site-header";
 import styles from "./auth.module.css";
 
@@ -12,7 +14,10 @@ export default function AuthLayout({
   return (
     <>
       <SiteHeader />
-      <main className={styles.main}>{children}</main>
+      <main className={styles.main}>
+        <FlowLines className={styles.lines} />
+        <Pass>{children}</Pass>
+      </main>
     </>
   );
 }

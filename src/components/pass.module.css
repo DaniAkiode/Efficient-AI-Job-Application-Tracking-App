@@ -1,0 +1,128 @@
+/* A pass is white in both modes, so it sets its own colours for what's inside. */
+.pass {
+  --colour-text: #070a0a;
+  --colour-text-muted: #4c5957;
+  --colour-surface: #ffffff;
+  --colour-input: #eef4f3;
+  --colour-border: #d5dbda;
+  --colour-border-strong: #6e7f7b;
+  --colour-error: #b3261e;
+  --colour-danger: #b3261e;
+  --colour-danger-text: #ffffff;
+  --colour-brand: var(--colour-pass-brand);
+  --colour-button: #070a0a;
+  --colour-button-text: #ffffff;
+  --colour-button-edge: #4c5957;
+
+  overflow: hidden;
+  color: var(--colour-text);
+  background: var(--colour-surface);
+  border-radius: 1.625rem;
+  box-shadow:
+    0 7px 0 var(--colour-pass-edge),
+    0 30px 60px var(--colour-shadow),
+    0 0 calc(110px * var(--glow)) var(--colour-glow);
+}
+
+.pass :is(input, select, textarea) {
+  color-scheme: light;
+}
+
+.top {
+  position: relative;
+  display: grid;
+  gap: 1.125rem;
+  overflow: hidden;
+  padding: 1rem 1.75rem 1.375rem;
+  color: var(--colour-ink);
+  background: var(--pass-top, var(--colour-accent));
+}
+
+/* Light catching the surface as the pass moves. */
+.top::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 28%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 0.6),
+    transparent
+  );
+  translate: -160%;
+  animation: shine calc(6s * var(--pace)) ease-in-out infinite;
+}
+
+.top > * {
+  position: relative;
+  z-index: 1;
+}
+
+.slot {
+  justify-self: center;
+  width: 2.375rem;
+  height: 0.4375rem;
+  background: var(--colour-ink);
+  border-radius: 0.25rem;
+}
+
+.body {
+  padding: 1.5rem 1.75rem 1.875rem;
+}
+
+.hanging {
+  display: grid;
+  transform-origin: top center;
+  animation: sway calc(5s * var(--pace)) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+.strap {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: var(--strap-width, 1.875rem);
+  height: var(--strap-length, 5.75rem);
+  margin-bottom: -0.625rem;
+  background: linear-gradient(
+    90deg,
+    #0b6f65,
+    var(--colour-teal) 45%,
+    #0b6f65
+  );
+}
+
+:root[data-sway="off"] .hanging,
+:root[data-sway="off"] .top::after {
+  animation: none;
+}
+
+.space {
+  perspective: 1000px;
+}
+
+.turning {
+  transform: rotateX(var(--turn-x, 0deg)) rotateY(var(--turn-y, 0deg));
+  transition: transform 0.15s ease-out;
+}
+
+@keyframes sway {
+  from {
+    rotate: -2.5deg;
+  }
+  to {
+    rotate: 2.5deg;
+  }
+}
+
+@keyframes shine {
+  0%,
+  35% {
+    translate: -160%;
+  }
+  80%,
+  100% {
+    translate: 420%;
+  }
+}
