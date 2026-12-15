@@ -20,6 +20,8 @@
   --colour-accent: light-dark(#ff5ca3, #1fe0cc);
   --colour-teal: light-dark(#1fc7b6, #1fe0cc);
   --colour-ink: #070a0a;
+  /* The outline around whatever the keyboard is on. */
+  --colour-focus: light-dark(#b80f58, #1fe0cc);
 
   --colour-button: light-dark(#ff5ca3, #ffffff);
   --colour-button-text: #070a0a;
@@ -116,7 +118,7 @@ h2 {
 }
 
 :focus-visible {
-  outline: 3px solid var(--colour-teal);
+  outline: 3px solid var(--colour-focus);
   outline-offset: 2px;
 }
 

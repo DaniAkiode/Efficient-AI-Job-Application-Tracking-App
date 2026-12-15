@@ -127,8 +127,9 @@ The Security Advisor will always show two things on Supabase's free plan. "RLS E
 - [x] Redesign the home page, so it explains HireFlow and leads to sign-up
 - [x] Apply the look to every page: the menu, dashboard, forms, pipeline board, and the loading, empty and error messages
 - [x] Make every page work well on a phone
-- [ ] Give the emails from Stage 8 the same look
-- [ ] Check accessibility: colour contrast and labels pass an automated check; still to try with a keyboard and a screen reader
+- [x] Give the emails from Stage 8 the same look
+- [x] Check accessibility: every page passes an automated check in light and dark mode, and the main journeys work with only a keyboard
+- [x] Try the main journeys with a screen reader, such as Narrator on Windows
 
 **Done when:** every page looks like part of one product on a computer and a phone, and an accessibility check such as Lighthouse finds no serious problems.
 

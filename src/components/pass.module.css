@@ -10,6 +10,7 @@
   --colour-danger: #b3261e;
   --colour-danger-text: #ffffff;
   --colour-brand: var(--colour-pass-brand);
+  --colour-focus: var(--colour-pass-brand);
   --colour-button: #070a0a;
   --colour-button-text: #ffffff;
   --colour-button-edge: #4c5957;

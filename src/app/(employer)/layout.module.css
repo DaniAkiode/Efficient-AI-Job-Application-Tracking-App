@@ -1,3 +1,20 @@
+/* Lets keyboard users jump past the menu. Only shows when the keyboard is on it. */
+.skip {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  padding: 0.625rem 1rem;
+  color: var(--colour-text);
+  background: var(--colour-raised);
+  border-radius: 0.625rem;
+  font-weight: 600;
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
 .sidebar {
   display: flex;
   flex-wrap: wrap;
@@ -101,6 +118,11 @@
   min-width: 0;
   padding: 2rem clamp(1rem, 3.4vw, 3rem) 4rem;
   overflow: clip;
+}
+
+/* Only focused by the skip link, so it doesn't need an outline. */
+.main:focus {
+  outline: none;
 }
 
 .lines {

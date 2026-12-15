@@ -5,6 +5,7 @@ import { unstable_rethrow } from "next/navigation";
 import {
   startTransition,
   useEffect,
+  useId,
   useOptimistic,
   useRef,
   useState,
@@ -34,6 +35,8 @@ export function Board({
   applications: Application[];
   emailsOn: boolean;
 }) {
+  // Next.js keeps hidden pages in memory, so another board may be there too.
+  const id = useId();
   // Moves show straight away, before the server has saved them.
   const [cards, showMove] = useOptimistic(
     applications,
@@ -101,7 +104,7 @@ export function Board({
         {stageList.map((stage) => (
           <button
             key={stage}
-            id={`show-${stage}`}
+            id={`${id}-show-${stage}`}
             type="button"
             aria-pressed={shown === stage}
             className={stageStyles[stage]}
@@ -115,7 +118,13 @@ export function Board({
         ))}
       </div>
 
-      <div className={styles.board}>
+      <div
+        role="group"
+        aria-label="Pipeline"
+        className={styles.board}
+        // Without any cards to move between, the keyboard needs this to scroll.
+        tabIndex={cards.length === 0 ? 0 : undefined}
+      >
         {stageList.map((stage) => {
           const column = cards
             .filter((card) => card.stage === stage)
@@ -128,7 +137,7 @@ export function Board({
           return (
             <section
               key={stage}
-              aria-labelledby={`stage-${stage}`}
+              aria-labelledby={`${id}-stage-${stage}`}
               className={[
                 styles.column,
                 stageStyles[stage],
@@ -156,7 +165,7 @@ export function Board({
                 endDrag();
               }}
             >
-              <h2 id={`stage-${stage}`}>
+              <h2 id={`${id}-stage-${stage}`}>
                 {stages[stage]}
                 <span className={styles.count}>
                   <span className={styles.hidden}>, </span>
@@ -171,6 +180,7 @@ export function Board({
                   <Card
                     key={card.id}
                     card={card}
+                    stageButtonId={`${id}-show-${stage}`}
                     focus={card.id === focusId}
                     dragging={card.id === dragged?.id}
                     onDragStart={() => setDragged(card)}
@@ -203,6 +213,7 @@ export function Board({
 
 function Card({
   card,
+  stageButtonId,
   focus,
   dragging,
   onDragStart,
@@ -210,6 +221,8 @@ function Card({
   onMove,
 }: {
   card: Application;
+  /** The button that shows this card's stage on a phone. */
+  stageButtonId: string;
   focus: boolean;
   dragging: boolean;
   onDragStart: () => void;
@@ -224,9 +237,9 @@ function Card({
     menuButton.current?.focus();
     // On a phone, the card has moved to a stage that isn't showing.
     if (document.activeElement !== menuButton.current) {
-      document.getElementById(`show-${card.stage}`)?.focus();
+      document.getElementById(stageButtonId)?.focus();
     }
-  }, [focus, card.stage]);
+  }, [focus, stageButtonId]);
 
   return (
     <li

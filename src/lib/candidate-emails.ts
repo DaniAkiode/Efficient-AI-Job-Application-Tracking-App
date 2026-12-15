@@ -7,12 +7,8 @@ import { getDatabase } from "./supabase";
 
 type Job = { title: string; companyName: string };
 
-function write(greeting: string, { companyName }: Job, paragraphs: string[]) {
-  return [
-    greeting,
-    ...paragraphs,
-    `Sent by HireFlow for ${companyName}. Replies to this email aren't read.`,
-  ].join("\n\n");
+function getFooter({ companyName }: Job) {
+  return `Sent by HireFlow for ${companyName}. Replies to this email aren't read.`;
 }
 
 /** Tells someone who applied online that their application arrived. */
@@ -24,11 +20,16 @@ export async function sendApplicationReceived(to: string, job: Job) {
     subject: `Your application for ${job.title}`,
     // Anyone can fill in the public form with someone else's email address, so
     // nothing they typed is repeated here. Otherwise it could be used for spam.
-    text: write("Hello,", job, [
-      `Thank you for applying for ${job.title} at ${job.companyName}. They have your application and CV.`,
-      "We'll email you when there's news.",
-      `If you didn't apply for this job, someone may have entered your email address by mistake. You can ask ${job.companyName} to delete the application.`,
-    ]),
+    content: {
+      heading: "We've got your application",
+      paragraphs: [
+        "Hello,",
+        `Thank you for applying for ${job.title} at ${job.companyName}. They have your application and CV.`,
+        "We'll email you when there's news.",
+        `If you didn't apply for this job, someone may have entered your email address by mistake. You can ask ${job.companyName} to delete the application.`,
+      ],
+      footer: getFooter(job),
+    },
   });
 }
 
@@ -40,12 +41,17 @@ export async function sendPrivacyNotice(to: string, name: string, job: Job) {
   await sendEmail({
     to,
     subject: `${job.companyName} is holding your details`,
-    text: write(`Hello ${name},`, job, [
-      `${job.companyName} has added you as a candidate for ${job.title}. They gave us your name, email address, CV and, if they had it, your phone number.`,
-      use,
-      rights,
-      `You can also complain to the Information Commissioner's Office: ${icoUrl}`,
-    ]),
+    content: {
+      heading: "You've been added as a candidate",
+      paragraphs: [
+        `Hello ${name},`,
+        `${job.companyName} has added you as a candidate for ${job.title}. They gave us your name, email address, CV and, if they had it, your phone number.`,
+        use,
+        rights,
+        `You can also complain to the Information Commissioner's Office: ${icoUrl}`,
+      ],
+      footer: getFooter(job),
+    },
   });
 }
 
@@ -72,6 +78,14 @@ const updates: Record<Exclude<Stage, "applied">, (job: Job) => string[]> = {
     `We're sorry to tell you that ${companyName} isn't taking your application any further this time.`,
     "We wish you the best with your search.",
   ],
+};
+
+const headings: Record<Exclude<Stage, "applied">, string> = {
+  screening: "Your application is being reviewed",
+  interview: "You've reached the interview stage",
+  offer: "You've reached the offer stage",
+  hired: "Congratulations, you're hired",
+  rejected: "About your application",
 };
 
 /**
@@ -117,7 +131,12 @@ export async function sendStageUpdate(
     return await sendEmail({
       to: data.applicants.email,
       subject: `Your application for ${job.title}`,
-      text: write(`Hello ${data.name},`, job, updates[stage](job)),
+      content: {
+        heading: headings[stage],
+        stage,
+        paragraphs: [`Hello ${data.name},`, ...updates[stage](job)],
+        footer: getFooter(job),
+      },
     });
   } catch (error) {
     console.error("Couldn't prepare a stage update", error);

@@ -18,6 +18,9 @@ export default function EmployerLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <div className={styles.layout}>
+      <a href="#page" className={styles.skip}>
+        Skip to the page
+      </a>
       <header className={styles.sidebar}>
         <Logo />
         {/* Which link is current depends on the page's address. */}
@@ -41,7 +44,7 @@ export default function EmployerLayout({
           </form>
         </div>
       </header>
-      <main className={styles.main}>
+      <main id="page" tabIndex={-1} className={styles.main}>
         <FlowLines className={styles.lines} />
         {children}
       </main>

@@ -70,7 +70,7 @@
 }
 
 .options input:focus-visible + span {
-  outline: 3px solid var(--colour-teal);
+  outline: 3px solid var(--colour-focus);
   outline-offset: 2px;
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { startTransition, useActionState } from "react";
+import { startTransition, useActionState, useEffect, useRef } from "react";
 import button from "@/components/button.module.css";
 import { Field } from "@/components/field";
 import form from "@/components/form.module.css";
@@ -47,11 +47,7 @@ function Form({
   const [state, formAction, pending] = useActionState(action, { errors: {} });
 
   if (state.done) {
-    return (
-      <p role="status" className={styles.done}>
-        {state.done}
-      </p>
-    );
+    return <Done>{state.done}</Done>;
   }
 
   return (
@@ -96,5 +92,17 @@ function Form({
         </button>
       </div>
     </form>
+  );
+}
+
+/** Takes the form's place, and its focus, so screen readers read it out. */
+function Done({ children }: { children: string }) {
+  const message = useRef<HTMLParagraphElement>(null);
+  useEffect(() => message.current?.focus(), []);
+
+  return (
+    <p ref={message} tabIndex={-1} className={styles.done}>
+      {children}
+    </p>
   );
 }

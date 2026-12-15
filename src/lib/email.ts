@@ -1,9 +1,14 @@
 import "server-only";
+import {
+  renderEmail,
+  renderEmailText,
+  type EmailContent,
+} from "./email-design";
 
 /** Resend's test sender. It only delivers to the address of your own Resend account. */
 const testSender = "HireFlow <onboarding@resend.dev>";
 
-export type Email = { to: string; subject: string; text: string };
+export type Email = { to: string; subject: string; content: EmailContent };
 
 /** Without a Resend key, as on the live site until Stage 11, HireFlow sends no emails. */
 export function areEmailsOn() {
@@ -14,7 +19,11 @@ export function areEmailsOn() {
  * Sends an email through Resend. Returns whether Resend accepted it, and never
  * throws, because a failed email shouldn't undo what it was about.
  */
-export async function sendEmail({ to, subject, text }: Email): Promise<boolean> {
+export async function sendEmail({
+  to,
+  subject,
+  content,
+}: Email): Promise<boolean> {
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -27,7 +36,8 @@ export async function sendEmail({ to, subject, text }: Email): Promise<boolean> 
         to,
         // A subject has to be a single line.
         subject: subject.replace(/\s+/g, " "),
-        text,
+        html: renderEmail(content),
+        text: renderEmailText(content),
       }),
       signal: AbortSignal.timeout(10_000),
     });

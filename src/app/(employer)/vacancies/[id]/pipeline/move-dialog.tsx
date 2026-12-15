@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useId, useLayoutEffect, useRef } from "react";
 import button from "@/components/button.module.css";
 import { Pass } from "@/components/pass";
 import { stages, type Stage } from "@/lib/pipeline";
@@ -22,11 +22,14 @@ export function MoveDialog({
   onConfirm: () => void;
   onCancel: () => void;
 }) {
+  const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const cancel = useRef<HTMLButtonElement>(null);
   const rejecting = to === "rejected";
 
-  useEffect(() => {
+  // A layout effect closes the dialog before it's removed from the page, so the
+  // browser can put focus back where it was.
+  useLayoutEffect(() => {
     const element = dialog.current;
     element?.showModal();
     // Pressing Enter by accident shouldn't move anyone.
@@ -38,8 +41,8 @@ export function MoveDialog({
     <dialog
       ref={dialog}
       className={styles.dialog}
-      aria-labelledby="move-title"
-      aria-describedby="move-details"
+      aria-labelledby={`${id}-title`}
+      aria-describedby={`${id}-details`}
       // The Escape key. The dialog is closed by removing it.
       onCancel={(event) => {
         event.preventDefault();
@@ -47,10 +50,10 @@ export function MoveDialog({
       }}
     >
       <Pass>
-        <h2 id="move-title">
+        <h2 id={`${id}-title`}>
           {rejecting ? `Reject ${name}?` : `Move ${name} to ${stages[to]}?`}
         </h2>
-        <p id="move-details">
+        <p id={`${id}-details`}>
           They&apos;re in {stages[from]} now.{" "}
           {!sendsEmail
             ? "We won't email them about this."
